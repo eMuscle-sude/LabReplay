@@ -1,0 +1,132 @@
+{
+  "kind": "redacted_copy",
+  "batch_id": "B",
+  "source": {
+    "image": "03-Agent赛题.jpg",
+    "image_sha256": "cff32acb564987906927dcc68babc24d1aed8440a7acb14e2f5c2e532e010fc2",
+    "size": [
+      1702,
+      1276
+    ],
+    "histogram": "histogram.csv",
+    "histogram_sha256": "47194ef58779fb52c8a63998b64321367a5d75d8737107d5691964d41127aedc"
+  },
+  "plan": {
+    "id": "P01",
+    "step": "固定输入，按灰度阈值统计亮像素占比",
+    "key": "threshold",
+    "target": 100,
+    "unit": "gray8",
+    "samples": 8,
+    "alert_abs_pp": 5
+  },
+  "events": [
+    {
+      "id": "E01",
+      "kind": "operation",
+      "at": "2026-12-18T19:12:24.765+08:00",
+      "source": "script",
+      "confirmed": true,
+      "step_id": "P01",
+      "key": "threshold",
+      "value": 100,
+      "unit": "gray8"
+    },
+    {
+      "id": "E02",
+      "kind": "operation",
+      "at": null,
+      "source": "script",
+      "confirmed": true,
+      "step_id": "P01",
+      "key": "threshold",
+      "value": 150,
+      "unit": "gray8"
+    },
+    {
+      "id": "N01",
+      "kind": "observation",
+      "at": "2026-12-18T19:12:26.319+08:00",
+      "source": "script",
+      "confirmed": true,
+      "text": "直方图字节的 SHA-256 核对一致"
+    },
+    {
+      "id": "E03",
+      "kind": "operation",
+      "at": "2026-12-18T19:12:27.522+08:00",
+      "source": "script",
+      "confirmed": true,
+      "step_id": "P01",
+      "key": "threshold",
+      "value": 100,
+      "unit": "gray8"
+    }
+  ],
+  "points": [
+    {
+      "id": "S01",
+      "at": "2026-12-18T19:12:25.166+08:00",
+      "bright": 425277,
+      "pixels": 2171752,
+      "value": 19.582208,
+      "unit": "%"
+    },
+    {
+      "id": "S02",
+      "at": "2026-12-18T19:12:25.567+08:00",
+      "bright": 425277,
+      "pixels": 2171752,
+      "value": 19.582208,
+      "unit": "%"
+    },
+    {
+      "id": "S03",
+      "at": "2026-12-18T19:12:25.969+08:00",
+      "bright": 425277,
+      "pixels": 2171752,
+      "value": 19.582208,
+      "unit": "%"
+    },
+    {
+      "id": "S04",
+      "at": "2026-12-18T19:12:26.469+08:00",
+      "bright": 158447,
+      "pixels": 2171752,
+      "value": 7.295815,
+      "unit": "%"
+    },
+    {
+      "id": "S05",
+      "at": "2026-12-18T19:12:26.870+08:00",
+      "bright": 158447,
+      "pixels": 2171752,
+      "value": 7.295815,
+      "unit": "%"
+    },
+    {
+      "id": "S06",
+      "at": "2026-12-18T19:12:27.272+08:00",
+      "bright": 158447,
+      "pixels": 2171752,
+      "value": 7.295815,
+      "unit": "%"
+    },
+    {
+      "id": "S07",
+      "at": "2026-12-18T19:12:27.673+08:00",
+      "bright": 425277,
+      "pixels": 2171752,
+      "value": 19.582208,
+      "unit": "%"
+    },
+    {
+      "id": "S08",
+      "at": "2026-12-18T19:12:28.073+08:00",
+      "bright": 425277,
+      "pixels": 2171752,
+      "value": 19.582208,
+      "unit": "%"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验回放 · LabReplay 3.0</title>
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/chart.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><svg viewBox="0 0 38 38" width="34" fill="none" stroke="#62dfc6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8A16 16 0 1 1 4 24M8 2v7H1"/><path d="M4 18h8l4-7 6 16 4-9h6"/></svg>实验回放 <small>LabReplay 3.0</small></div>
+  <select id="batch" aria-label="当前批次"></select><span id="gear"></span>
+  <span id="snapshot"></span><span class="spacer"></span><span id="sync">连接中</span>
+  <button id="stage" aria-pressed="false">▣　路演 PPT 模式</button>
+</div></header>
+<nav><div class="wrap row">
+  <button data-page="review">批次复盘</button><button data-page="capture">实时采集 <span id="pending"></span></button>
+  <button data-page="compare">跨批对照</button><button data-page="blind">盲测与导入</button>
+  <span class="spacer"></span><button id="export" class="primary">↓　导出 H5</button>
+</div></nav>
+<main class="wrap">
+<section id="review">
+  <div class="row heading"><h1 id="title">批次复盘</h1><span id="mode"></span></div>
+  <div id="summary"></div>
+  <div id="cards"></div>
+  <div class="grid">
+    <article class="chart"><div class="row"><h2 id="chartName">逐圈峰强</h2><small>点击图形查原始行</small></div>
+      <div id="plot"></div>
+      <div class="legend"><span>● 实测点</span><span>↑ 饱和下限</span><span>▧ 日志范围</span><span>┄ 定性段</span></div>
+    </article>
+    <article id="detail"></article>
+    <article><h2>操作与观察 <small>按开测时间排列</small></h2><div id="timeline"></div></article>
+    <article><h2>下一轮实验</h2><div id="next"></div><button id="copy">复制检查清单</button></article>
+  </div>
+  <article id="findings"></article>
+</section>
+<section id="capture" hidden>
+  <div class="row heading"><h1>实时采集与松果核对</h1><button id="blank">＋ 新建探索批次</button></div>
+  <div class="grid equal"><div>
+    <article><h2>快速录入</h2>
+      <form id="entry">
+        <div class="fields"><label>类型<select name="kind"><option value="operation">操作</option><option value="observation">观察</option><option value="intent">意向</option><option value="correction">更正</option></select></label>
+        <label>段号<input name="run_id" placeholder="R1"></label><label>电极<input name="sample_id" placeholder="S1"></label>
+        <label>档位<input name="gear" placeholder="可留空"></label></div>
+        <label>口述或文字记录<textarea name="text" rows="3" required placeholder="记录实际发生的操作，未执行的步骤请选择意向"></textarea></label>
+        <details><summary>附加参数与人工核对</summary>
+          <div class="fields"><label>录入值<input name="value" type="number" step="any"></label>
+          <label>卡面值<input name="card" type="number" step="any"></label>
+          <label>卡面档位<input name="cardGear"></label><label>更正原编号<input name="supersedes" placeholder="EV001"></label></div>
+        </details>
+        <div class="row"><button class="primary">＋ 写入记录</button><button type="button" id="progress">查看进度</button></div>
+      </form>
+    </article><article><h2>审计记录</h2><div id="audit"></div></article>
+  </div><div id="queue"></div></div>
+</section>
+<section id="compare" hidden>
+  <div class="row heading"><h1>跨批对照</h1><select id="a" aria-label="批次 A"></select>与<select id="b" aria-label="批次 B"></select></div>
+  <div id="guard"></div><div id="pair" class="grid equal"></div>
+</section>
+<section id="blind" hidden>
+  <div class="row heading"><h1>盲测与证据撤回</h1></div>
+  <div class="grid equal"><article><h2>导入实验材料</h2>
+    <div id="drop"><strong>拖入文件或批次文件夹</strong><p>plan.md、log_raw.md、curve.csv<br>也可单独导入通用 CSV 或旧版 JSON</p>
+    <button id="pick">选择文件</button> <button id="folder">选择文件夹</button><input id="files" type="file" multiple hidden><input id="directory" type="file" webkitdirectory hidden></div>
+    <p id="chosen">尚未选择文件</p>
+    <p><label><input type="checkbox" id="anonymous" checked> 匿名盲测，隐藏原目录名</label></p><button class="primary" id="import">导入并复盘</button>
+  </article><article><h2>撤回一条证据</h2><p>临时隐藏已确认记录，重新核算。演练不会改写原件或当前正式报告。</p>
+    <div class="row"><select id="redact" aria-label="临时隐藏记录"></select><button id="simulate">运行演练</button></div>
+    <div id="experiment"></div>
+  </article></div>
+</section>
+</main>
+<footer hidden><button data-page="blind">1 / 4　背景与缺口</button><button data-page="capture">2 / 4　现场拦错</button><button data-page="review">3 / 4　四态复盘</button><button data-page="compare">4 / 4　档位护栏</button></footer>
+<dialog></dialog><div role="status" id="toast" hidden></div>
+</body></html>
