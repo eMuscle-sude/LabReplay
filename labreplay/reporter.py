@@ -47,29 +47,48 @@ def html_report(store, data, payload):
     body = []
     for marker, value in sections(payload):
         tag = {"#":"h1","##":"h2","-":"article","":"p"}[marker]
-        safe = re.sub(r"\[?(EVID:[A-Za-z0-9:_-]+)\]?",r'<button data-ref="\1">\1</button>',escape(value))
-        body.append(f"<{tag}>{safe}</{tag}>")
+        safe = re.sub(r"\[?(EVID:[A-Za-z0-9:_-]+)\]?",r'<button type="button" class="chip" data-ref="\1">\1</button>',escape(value))
+        cls = ' class="lead"' if marker=="" else (' class="item-card"' if marker=="-" else "")
+        body.append(f"<{tag}{cls}>{safe}</{tag}>")
         if marker=="":
-            body.append('<section id="chart"></section>')
+            body.append('<section class="chart-card"><div id="chart" class="plot-host"></div><div id="tip" class="chart-tooltip" hidden></div></section>')
     script = (STATIC/"chart.js").read_text(encoding="utf-8")
     embedded = dump(dict(data=data,images=images)).replace("<",r"\u003c")
     return """<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
 <title>实验回放 · """+escape(payload["title"])+"""</title>
-<style>body{margin:0 auto;max-width:1000px;background:#f4f7fa;color:#142f44;font:16px/1.7 system-ui;padding:4vw;overflow-wrap:anywhere}
-header{color:#007b70;font-weight:bold}section,article,dialog{border:1px solid #dde6ed;border-radius:12px;padding:16px;margin-bottom:10px;background:white}
-button{color:#007b70;border:0;border-radius:6px;background:#e4f5f2;padding:7px;margin:4px;cursor:pointer}
-.plot{width:100%;min-width:690px;font:14px system-ui}section{overflow:auto}[role=button]{cursor:pointer}circle:hover{fill:#007b70}
-dialog{margin:auto;width:min(90vw,700px)}dialog::backdrop{background:#10283e99}pre{white-space:pre-wrap;overflow-wrap:anywhere}
-.close{float:right}.photo{position:relative}img{width:100%;display:block}.photo svg{position:absolute;inset:0;width:100%}</style>
-<header>LABREPLAY　/　"""+escape(data["batch_id"])+"　·　"+data["snapshot_id"]+"</header>"+ "\n".join(body)+"""
-<h2>原始证据索引</h2><div id="refs"></div><dialog></dialog>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f4f7f7;color:#16292d;font:15px/1.65 "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.page{max-width:980px;margin:0 auto;padding:28px 20px 48px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-radius:14px;background:#fff;border:1px solid #e6eded;margin-bottom:18px;font-size:13px;color:#41585e}
+.bar b{color:#0a7f64;font-size:15px}
+h1{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+h2{margin:22px 0 10px;font-size:16px;color:#16292d}
+.lead{margin:0 0 16px;color:#41585e;background:#f3faf7;border:1px solid #d9efe7;border-radius:12px;padding:11px 14px;font-size:14px}
+.chart-card,.item-card,dialog{background:#fff;border:1px solid #e6eded;border-radius:16px;box-shadow:0 2px 10px rgba(15,42,38,.035)}
+.chart-card{position:relative;padding:16px;overflow-x:auto}
+.item-card{padding:12px 15px;margin-bottom:9px;overflow-wrap:anywhere}
+.chip{display:inline-flex;align-items:center;padding:3px 9px;margin:2px 4px;border-radius:8px;border:1px solid #d5e1e1;background:#f6f9f9;color:#076650;font:600 12px inherit;cursor:pointer}
+.chip:hover{background:#e7f6f1;border-color:#0a7f64}
+.plot-host{min-width:640px}.plot{width:100%;height:auto;display:block}
+.chart-tooltip{position:absolute;pointer-events:none;background:rgba(20,39,43,.94);color:#fff;padding:7px 10px;border-radius:9px;font-size:12px;transform:translate(-50%,-115%);white-space:nowrap}
+.chart-tooltip b{color:#7ef2d4}
+dialog{margin:auto;width:min(92vw,720px);padding:20px 22px}dialog::backdrop{background:rgba(16,36,36,.42)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.modal-head h3{margin:0;font-size:16px}
+.modal-close{border:0;background:#f6f9f9;border-radius:8px;width:30px;height:30px;font-size:16px;cursor:pointer}
+pre{background:#f5f8f8;border:1px solid #e6eded;border-radius:12px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Consolas,monospace}
+.photo-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid #e6eded;margin-bottom:10px}img{width:100%;display:block}.photo-wrap svg{position:absolute;inset:0;width:100%;height:100%}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<div class="page"><div class="bar"><b>实验回放 · 零幻觉复盘报告</b><span>"""+escape(data["batch_id"])+" · 快照 "+data["snapshot_id"][:8]+"""</span></div>"""+ "\n".join(body)+"""
+<h2>全部可溯源证据索引</h2><div id="refs" class="refs"></div></div><dialog></dialog>
 <script id="payload" type="application/json">"""+embedded+"</script><script>"+script+"""
 const {data, images}=JSON.parse(document.getElementById('payload').textContent);
 const openRef=ref=>evidenceDialog(data.evidence_index[ref],images[ref]);
-chart(document.getElementById('chart'),data,(s,p,ref)=>openRef(ref));
-document.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>openRef(b.dataset.ref));
+chart(document.getElementById('chart'),data,(s,p,ref)=>openRef(ref),chartDomain(data.segments),{tooltipEl:document.getElementById('tip')});
+document.querySelectorAll('[data-ref]').forEach(b=>{b.textContent=friendlyRef(b.dataset.ref);b.onclick=()=>openRef(b.dataset.ref);});
 for(const ref of Object.keys(data.evidence_index)) document.getElementById('refs').append(chip(ref,openRef));
 </script></html>"""
 
