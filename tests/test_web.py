@@ -18,7 +18,10 @@ class ServerTest(WorkspaceTest):
 
     def setUp(self):
         super().setUp()
-        srv = create_server(self.store,port=0,overview=self.overview)
+        self.start_server()
+
+    def start_server(self, wifi=None):
+        srv = create_server(self.store,port=0,overview=self.overview,wifi=wifi)
         self.srv = srv
         thread = threading.Thread(target=srv.serve_forever, args=(.02,), daemon=True)
         thread.start()
@@ -167,6 +170,24 @@ class OpticsTest(ServerTest):
 
     def change(self, action, state, **kwargs):
         return self.api("/api/optics/"+action,dict(version=state["version"],**kwargs),Origin=self.base)
+
+    def test_wireless_restart_preserves_pending_photo_and_serves_ai_settings(self):
+        host = "192.168.1.101"
+        self.srv.wifi = Preview(host)
+        self.srv.pineacam = True
+        pending = self.change("sample",self.api("/api/optics"),reported="250")
+        self.srv.shutdown()
+        with patch("labreplay.rtsp.decode") as stream, patch("labreplay.ai.build_opener") as network:
+            self.start_server(wifi=host)
+            self.assertTrue(self.api("/api/health")["ai_settings"])
+            self.assertEqual(set(self.api("/api/ai/settings")),{"vision","voice","chat"})
+            for name in ("ai-settings.js","ai-settings.css","sample-meter.png","sample-bird.png"):
+                self.assertTrue(self.api("/"+name))
+            self.assertEqual(self.api("/api/optics"),pending)
+            photo = "/api/batches/"+BATCH+"/"+pending["pending"]["asset_saved_path"]
+            self.assertEqual(self.api(photo),CARD.read_bytes())
+            stream.assert_not_called()
+            network.assert_not_called()
 
     def test_wireless_preview_address_and_jpeg_boundaries(self):
         for host in ("10.1.2.3","172.16.0.2","172.31.255.1","192.168.1.9"):

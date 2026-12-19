@@ -576,10 +576,114 @@ const optics = (() => {
     return state.closed_at ? "" : B("结束复核","ListChecks","white","luxSheet",busy?"disabled":"");
   }
 
+  // 浏览刻度只切换显示的均值，录入表单始终对应服务端下发的目标。
+  function dial(index) {
+    const value = format(means()[index]);
+    const dialPoint = a => [250+Math.sin(a*Math.PI/180)*183,250-Math.cos(a*Math.PI/180)*183];
+    return `    <div class="orbital">
+      <div id="disc" role="slider" tabindex="0" aria-label="浏览各角度均值，拖动或用方向键切换" aria-valuemin="0" aria-valuemax="90" aria-valuenow="${index*15}" aria-valuetext="${index*15}°，${value} lx">
+        <div class="rim">
+          <div class="crystal"></div>
+          <div class="crown"></div>
+          <div class="face"></div>
+          <div class="centerPlate"></div>
+          <svg viewBox="0 0 500 500" id="graduation"><defs><linearGradient id="spectrum" x2="1" y2=".35"><stop stop-color="#8c76f8"/><stop offset=".35" stop-color="#5ad4ff"/><stop offset=".72" stop-color="#7792fe"/><stop offset="1" stop-color="#8854fc"/></linearGradient></defs>
+    <path d="M90.9 409.1A225 225 0 1 1 409.1 409.1" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path id="sweep" d="M90.9 409.1A225 225 0 1 1 409.1 409.1" stroke="url(#spectrum)" pathLength="270" stroke-dasharray="270" stroke-dashoffset="${270-index*45}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    ${series(91,i=>`<path transform="rotate(${i*3-135} 250 250)" d="M250 35v${i%15===0?16:i%5===0?12:6.8}" stroke="${i%15===0?'#535e86':i%5===0?'#7885ad':'#9fa9c5'}" stroke-width="${i%15===0?2.3:1.32}" stroke-linecap="round"/>`)}
+    ${series(7,i=>{let [x,y]=dialPoint(i*45-135);return `<text text-anchor="middle" dominant-baseline="central" x="${x}" y="${y}" class="${i===index?'selected':''}">${i*15}°</text>`})}</svg>
+          <div class="lenslight"></div>
+          <div id="pointer" style="transform:rotate(${index*45-135}deg)"><div class="gem"></div></div>
+        </div>
+        <div class="readout">
+          <div class="mean-label">${I("Sun")}<span>平均照度</span></div>
+          <div class="dial-reading"><span id="dial-value">${value}</span><span class="dial-unit">lx</span></div>
+          <strong id="dial-angle">${index*15}°</strong>
+        </div>
+        <div class="grip">${I("ChevronLeft")}拖动浏览${I("ChevronRight")}</div>
+      </div>
+    </div>`;
+  }
+
+  function showAngle(index) {
+    const data = means(), angle = index*15;
+    const value = data[index]==null ? "—" : format(data[index]);
+    $("disc").setAttribute("aria-valuenow",angle);
+    $("disc").setAttribute("aria-valuetext",angle+"°，"+(data[index]==null?"暂无读数":value+" lx"));
+    $("pointer").style.transform = `rotate(${index*45-135}deg)`;
+    $("sweep").setAttribute("stroke-dashoffset",270-index*45);
+    $("graduation").querySelectorAll("text").forEach((el,i)=>el.classList.toggle("selected",index===i));
+    $("dial-value").textContent = value;
+    $("dial-value").style.fontSize = Math.min(21.7,65/value.length)+"cqw";
+    $("dial-angle").textContent = angle+"°";
+    $("dial-track").querySelectorAll("button").forEach((el,i)=>el.setAttribute("aria-pressed",index===i));
+    const detail = $("dial-detail");
+    detail.dataset.go = "luxGroup"+index;
+    detail.disabled = data[index]==null;
+    detail.textContent = angle+"° · "+(detail.disabled?"暂无读数":"查看读数");
+  }
+
+  function bindDial() {
+    const disc = $("disc");
+    if (!disc) return;
+    showAngle(means().length-1);
+    disc.onkeydown = e => {
+      const i = Number(disc.getAttribute("aria-valuenow"))/15;
+      const next = {ArrowLeft:i-1,ArrowDown:i-1,ArrowRight:i+1,ArrowUp:i+1,Home:0,End:6}[e.key];
+      if (next==null) return;
+      e.preventDefault();
+      e.stopPropagation();
+      showAngle(Math.max(0,Math.min(6,next)));
+    };
+    disc.onpointermove = e => {
+      const rect = disc.getBoundingClientRect();
+      const x = (e.clientX-rect.left)/rect.width, y = (e.clientY-rect.top)/rect.height;
+      disc.style.setProperty("--mx",x*100+"%");
+      disc.style.setProperty("--my",y*100+"%");
+      if (!disc.hasPointerCapture(e.pointerId) || Math.hypot(x-.5,y-.5)<.1) return;
+      const degrees = Math.atan2(x-.5,.5-y)*180/Math.PI;
+      if (Math.abs(degrees)<=154) showAngle(Math.round(degrees/45)+3);
+    };
+    disc.onpointerdown = e => {
+      if (!e.isPrimary || e.button!==0) return;
+      disc.setPointerCapture(e.pointerId);
+      disc.onpointermove(e);
+    };
+  }
+
   function bench() {
-    return `<section class="twocol lux-bench ${state.pending&&!state.closed_at?"lux-reviewing":""}"><div class="stack">
-      ${monitor()}<div id="lux-graph">${plot()}</div>${research.assistant()}${recent()}</div>
-      <div class="stack">${guide()}${entry()}${controls()}</div></section>`;
+    const last = means().length-1;
+    const tool = (name,label,icon,key) => B(`<span class="tool-icon ${name}">${I(icon)}</span>${label}`,"","",key);
+    const example = !state.closed_at && state.target && !state.pending;
+    return `<section class="lux-bench ${state.pending&&!state.closed_at?"lux-reviewing":""}">
+      <div class="lux-stage">
+        ${monitor()}${dial(last)}
+        <div class="lux-deck">
+          <div class="paper rear"></div><div class="paper middle"></div><div class="paper near"></div>
+          <div class="lux-sheet">
+            ${example?'<div class="lux-example"><img src="sample-meter.png" alt="光学装置示意"><span>'+I("Camera",14)+' 示例图片</span></div>':""}
+            ${entry()}
+          </div>
+        </div>
+      </div>
+      <div class="toolsbar" role="group" aria-label="记录工具">
+        ${example&&enhanced()?tool("mic","语音记录","Mic","luxVoice"):tool("mic","语音提问","Mic","rsVoice")}
+        ${tool("cam",window.labDemo?"演示说明":"拍照采集","Camera","luxDevice")}
+        ${tool("pen","添加备注","NotebookPen","rsNote")}
+        ${window.labAI?tool("ai","AI 助手","Sparkles","aiTalk"):tool("ai","记录助手","Sparkles","rsAskField")}
+      </div>
+      <div class="lux-player">
+        ${B("","Play","dial-play","luxPlay",'aria-label="播放实验记录"')}
+        <div class="player-name"><b>实验回放</b><small>已记录 ${state.count} / 21 次</small></div>
+        <div id="dial-track" style="--extent:${100*last/6}%">${series(7,i=>B(i*15+"°","",i<=last?"measured":"","luxDial"+i,'aria-pressed="'+(last===i)+'"'))}</div>
+        ${B("查看读数","","link","luxGroup"+last,'id="dial-detail"')}
+        ${B("","List","iconbtn","luxHistory",'aria-label="查看全部角度"')}
+      </div>
+      <div class="twocol">
+        <div class="stack"><div id="lux-graph">${plot()}</div>${recent()}</div>
+        <div class="stack">${guide()}${controls()}${research.assistant()}</div>
+      </div>
+    </section>`;
   }
 
   function simple() {
@@ -762,10 +866,13 @@ const optics = (() => {
       <tbody>${data.map(row=>`<tr>${row.map(v=>`<td>${escape(v??"—")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     const values = means();
     const doc = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>LabReplay · OP-024 复核单</title>
-      <style>body{font:15px/1.6 system-ui;color:#153835;max-width:1100px;margin:4% auto;padding:0 20px}
-      h1,h2{color:#075c51}table{width:100%;border-collapse:collapse;font-size:14px}
-      th,td{text-align:left;border:1px solid #c5d8d3;padding:8px;white-space:pre-wrap;overflow-wrap:anywhere}
-      th{background:#edfaf6}tr{break-inside:avoid}</style>
+      <style>body{font:15px/1.6 system-ui;color:#19223e;max-width:1100px;margin:4% auto;padding:0 20px;
+        background:radial-gradient(ellipse at left,#e5e4ff,transparent 60%),linear-gradient(115deg,#f7fbff,#ebefff 70%,#ffe9ec) fixed}
+      h1,h2{letter-spacing:-.02em}h2{color:#5045be}
+      table{width:100%;background:#ffffffcf;border-spacing:0;font-size:14px;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px -16px #4655a332}
+      th,td{text-align:left;border-bottom:1px solid #dee3f1;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+      th{background:#eeefff}tr{break-inside:avoid}
+      @media print{body{background:white}table{box-shadow:none}}</style>
       <h1>LabReplay · 偏振片透射照度测量</h1>
       <p>演示批次 OP-024　${status()}　已计入 ${state.count} / 21 次　还需确认 ${21-state.count} 次
       ${state.closed_at?"　结束于 "+stamp(state.closed_at):""}　导出于 ${stamp(new Date())}</p>
@@ -791,9 +898,19 @@ const optics = (() => {
     const match = /^([0-9]+(?:\.[0-9]+)?)\s*(?:lx|lux|勒克斯)?$/i.exec(draft.trim());
     return match && Number.isFinite(Number(match[1])) ? match[1] : "";
   }
+  // 预置的四组均值只供浏览，不能作为单次读数参与统计。
+  function summaries() {
+    return initial.map((v,i)=>({
+      title:i*15+"° · 分组均值", angle:i*15, value:v+" lx", kind:"均值", status:"示例",
+      source:"3 次测量", note:"仅提供分组均值，没有单次读数或原图。", target:"luxGroup"+i
+    }));
+  }
+
   function evidence() {
     return timeline().map((r,i)=>({
       title:slot(r.params), time:r.recorded_at, value:outcome(r), source:origin(r),
+      angle:r.params.angle, reported:r.params.reported_value, detected:r.ocr_candidates?.value,
+      pending:pendingRow(r),
       note:[r.params.reported_text,r.photo_attachment?.ocr_text,r.review_note].filter(Boolean).join(" · "),
       status:r.source==="example"?"示例":reviewLabel(r),
       kind:!accepted(r)?"未计入":r.photo_attachment?"关键帧":"读数",
@@ -910,6 +1027,7 @@ const optics = (() => {
   }
 
   function handle(p) {
+    if (/^luxDial[0-6]$/.test(p)) return showAngle(Number(p.at(-1)));
     if (p==="luxPlot") return stopVideo();
     if (p==="luxStopAI") return stopAnalysis();
     if (busy) return;
@@ -1074,7 +1192,7 @@ const optics = (() => {
 
   return {start, route:handle, count:()=>state.count, previous, means, axis, status, source,
     header:headerText, mini:()=>means().map(v => 47-40*v/Math.max(800,...means())),
-    point, marker, progress, cameraButton, bench, simple, touch, review, evidence, history, dictate,
+    point, marker, progress, cameraButton, bench, bindDial, simple, touch, review, summaries, evidence, history, dictate,
     monitor, stopAnalysis, loadVision, pending:()=>state.pending,
     summary:()=>({angle:rows().at(-1).params.angle, values:group(rows().at(-1).params.angle).map(r=>r.params.value)})};
 })();

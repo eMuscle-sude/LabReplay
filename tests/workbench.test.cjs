@@ -114,6 +114,76 @@ test('公开演示支持先看卡再补录、仅留图、取消、继续和手�
   assert.throws(() => update('sample'), /21/)
 })
 
+test('刻盘浏览只切换显示，保留当前目标、输入草稿和未提交的复核状态', async () => {
+  const tab = new Map()
+  const {context, elements} = workbench(new Map(), tab)
+  context.MutationObserver = class { observe() {} }
+  elements.menu.addEventListener = () => {}
+  await vm.runInContext(readFileSync(join(__dirname, '../labreplay/static/optics.js'), 'utf8'), context)
+  const optics = vm.runInContext("page='pro'; optics", context)
+  const bench = optics.bench()
+  assert.match(bench, /id="dial-value">202</)
+  assert.match(bench, /示例图片/)
+  assert.match(bench, /60° · 第 3 次/)
+  const reading = elements['lux-reading'] = {value: '250'}
+  const value = elements['dial-value'] = {style: {}}
+  const detail = elements['dial-detail'] = {dataset: {}}
+  elements['dial-angle'] = {}
+  elements.pointer = {style: {}}
+  elements.disc = elements.sweep = {setAttribute() {}}
+  elements.graduation = elements['dial-track'] = {querySelectorAll: () => []}
+  optics.route('luxDial3')
+  assert.equal(value.textContent, '399')
+  assert.equal(detail.dataset.go, 'luxGroup3')
+  optics.route('luxDial6')
+  assert.equal(value.textContent, '—')
+  assert.equal(detail.disabled, true)
+  assert.equal(reading.value, '250')
+  assert.equal(tab.size, 0)
+  const {request} = context.window.labDemo
+  request('sample', {version: 0, reported: '250 lx'})
+  await optics.start()
+  const pending = optics.bench()
+  assert.doesNotMatch(pending, /示例图片/)
+  assert.match(pending, /id="lux-note"/)
+  assert.match(pending, /id="lux-confirm" disabled/)
+  optics.route('luxDial0')
+  assert.equal(request().pending.check, 'conflict')
+  assert.equal(request().target.angle, 60)
+  assert.equal(optics.count(), 14)
+})
+
+test('回放和档案共享浏览收藏，预置均值与照片来源分开，浏览不写回实验', async () => {
+  const local = new Map(), tab = new Map()
+  const {context, research, elements} = workbench(local, tab)
+  context.MutationObserver = class { observe() {} }
+  elements.menu.addEventListener = () => {}
+  const {request} = context.window.labDemo
+  request('sample', {version: 0, reported: '250 lx'})
+  request('confirm', {version: 1, value: '205', note: '核过原图 <原文>'})
+  const saved = [...tab]
+  await vm.runInContext(readFileSync(join(__dirname, '../labreplay/static/optics.js'), 'utf8'), context)
+  const replay = vm.runInContext("page='replay'; research.browser()", context)
+  assert.match(replay, /src="205-lux.jpg"/)
+  assert.match(replay, /核过原图 &lt;原文&gt;/)
+  assert.match(replay, /分歧已复核/)
+  assert.match(replay, /60° · 第 3 次/)
+  const list = elements['rs-list'] = {}
+  research.action('rsStar0')
+  vm.runInContext("page='archive'", context)
+  research.action('rsFilter已收藏')
+  assert.match(list.innerHTML, /data-go="luxReplay2"/)
+  assert.doesNotMatch(list.innerHTML, /分组均值/)
+  research.action('rsFilter均值')
+  assert.equal(list.innerHTML.match(/分组均值/g).length, 4)
+  assert.match(list.innerHTML, /data-go="luxGroup0"/)
+  assert.doesNotMatch(list.innerHTML, /<img/)
+  assert.equal(vm.runInContext('optics.means().at(-1)', context), 203)
+  assert.equal(vm.runInContext('optics.count()', context), 15)
+  assert.deepEqual([...tab], saved)
+  assert.equal(local.size, 0)
+})
+
 test('工作台预览提取字段、计时和惯用手，转义课题内容', () => {
   const {research, elements} = workbench()
   elements['rs-prompt'] = {value: '观察鸟类，字段为鸟种、数量、数量。左手，计时 30 秒。<b>标记</b>'}

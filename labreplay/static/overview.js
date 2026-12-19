@@ -1,5 +1,10 @@
 "use strict";
 const symbols={"ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","PanelsTopLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>","WandSparkles":"<path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"/><path d=\"m14 7 3 3\"/><path d=\"M5 6v4\"/><path d=\"M19 14v4\"/><path d=\"M10 2v2\"/><path d=\"M7 8H3\"/><path d=\"M21 16h-4\"/><path d=\"M11 3H9\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","PanelTop":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/>","Grid2X2":"<path d=\"M12 3v18\"/><path d=\"M3 12h18\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>","GanttChart":"<path d=\"M6 5h12\"/><path d=\"M4 12h10\"/><path d=\"M12 19h8\"/>","Boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>","GitCompareArrows":"<circle cx=\"5\" cy=\"6\" r=\"3\"/><path d=\"M12 6h5a2 2 0 0 1 2 2v7\"/><path d=\"m15 9-3-3 3-3\"/><circle cx=\"19\" cy=\"18\" r=\"3\"/><path d=\"M12 18H7a2 2 0 0 1-2-2V9\"/><path d=\"m9 15 3 3-3 3\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","BookOpenCheck":"<path d=\"M12 21V7\"/><path d=\"m16 12 2 2 4-4\"/><path d=\"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3\"/>","Orbit":"<path d=\"M20.341 6.484A10 10 0 0 1 10.266 21.85\"/><path d=\"M3.659 17.516A10 10 0 0 1 13.74 2.152\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"19\" cy=\"5\" r=\"2\"/><circle cx=\"5\" cy=\"19\" r=\"2\"/>","Layers3":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Network":"<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>","GalleryVerticalEnd":"<path d=\"M7 2h10\"/><path d=\"M5 6h14\"/><rect width=\"18\" height=\"12\" x=\"3\" y=\"10\" rx=\"2\"/>","ChevronsUpDown":"<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>","PanelsLeftBottom":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"M9 15h12\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","PanelLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","ScanLine":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/>","Timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","Cpu":"<path d=\"M12 20v2\"/><path d=\"M12 2v2\"/><path d=\"M17 20v2\"/><path d=\"M17 2v2\"/><path d=\"M2 12h2\"/><path d=\"M2 17h2\"/><path d=\"M2 7h2\"/><path d=\"M20 12h2\"/><path d=\"M20 17h2\"/><path d=\"M20 7h2\"/><path d=\"M7 20v2\"/><path d=\"M7 2v2\"/><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\"/>","Trees":"<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/><path d=\"M7 16v6\"/><path d=\"M13 19v3\"/><path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>","FlaskConical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","MousePointer2":"<path d=\"M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","SquarePlus":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","FileUp":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 12v6\"/><path d=\"m15 15-3-3-3 3\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","FileSpreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","NotebookText":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M9.5 8h5\"/><path d=\"M9.5 12H16\"/><path d=\"M9.5 16H14\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Navigation":"<polygon points=\"3 11 22 2 13 21 11 13 3 11\"/>","Hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","Camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","MessageCircleMore":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/><path d=\"M8 12h.01\"/><path d=\"M12 12h.01\"/><path d=\"M16 12h.01\"/>","ImagePlus":"<path d=\"M16 5h6\"/><path d=\"M19 2v6\"/><path d=\"M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/>","Mic":"<path d=\"M12 19v3\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","Paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","Hash":"<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>","Ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","TabletSmartphone":"<rect width=\"10\" height=\"14\" x=\"3\" y=\"8\" rx=\"2\"/><path d=\"M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4\"/><path d=\"M8 18h.01\"/>","MousePointerClick":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>","CircuitBoard":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M11 9h4a2 2 0 0 0 2-2V3\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M7 21v-4a2 2 0 0 1 2-2h4\"/><circle cx=\"15\" cy=\"15\" r=\"2\"/>","Waypoints":"<path d=\"m10.586 5.414-5.172 5.172\"/><path d=\"m18.586 13.414-5.172 5.172\"/><path d=\"M6 12h12\"/><circle cx=\"12\" cy=\"20\" r=\"2\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/><circle cx=\"20\" cy=\"12\" r=\"2\"/><circle cx=\"4\" cy=\"12\" r=\"2\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","Box":"<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>","Image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>","FileJson":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1\"/><path d=\"M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1\"/>","Bookmark":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>","CopyPlus":"<line x1=\"15\" x2=\"15\" y1=\"12\" y2=\"18\"/><line x1=\"12\" x2=\"18\" y1=\"15\" y2=\"15\"/><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>"};
+Object.assign(symbols,{
+ Play:'<path d="M6 4v16l14-8Z" fill="currentColor"/>',
+ List:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
+ Sun:'<circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/>'
+});
 const $=id=>document.getElementById(id);
 const I=(name,size=18)=>'<svg aria-hidden="true" class="i" viewBox="0 0 24 24" style="--sz:'+size+'px">'+symbols[name]+'</svg>';
 const square=(name,cls='',size=19)=>'<span class="square '+cls+'">'+I(name,size)+'</span>';
@@ -8,7 +13,12 @@ const B=(title,name='',cls='white',page='',more='')=>'<button class="'+cls+'" '+
 const link=(title,page)=>B(title+I('ChevronRight',15),'','link',page);
 const badge=(title,cls='')=>'<span class="status '+cls+'">'+title+'</span>';
 const series=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const mark='<svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true"><path fill="#24b996" d="M4 27V10l12-7v16z"/><path fill="#77e6bf" d="M4 30l24-14 8 5-24 14z"/><path fill="#1b8f7c" d="M18 37l18-11v7l-12 7z"/><path fill="#5cd5be" d="M19 3l10 6-10 6z"/></svg>';
+const mark=`<svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true"><defs>
+      <linearGradient id="logoa" x2=".8" y2="1"><stop stop-color="#91edff"/><stop offset=".5" stop-color="#69a3ff"/><stop offset="1" stop-color="#413cca"/></linearGradient>
+      <linearGradient id="logob" x1="0" x2=".97" y2=".2"><stop stop-color="#4a45e9"/><stop offset=".55" stop-color="#7772ff"/><stop offset="1" stop-color="#beadff"/></linearGradient>
+      <linearGradient id="logoc" y2="1" x2="0"><stop stop-color="#887aff"/><stop offset="1" stop-color="#3b27bd"/></linearGradient></defs>
+      <path d="M4 14q0-3 3-5L17 3q2-1 2 2v15L4 30Z" fill="url(#logoa)"/><path d="M4 30l26-15q3-2 6 0l7 4q2 1 0 3L18 37Q5 39 4 30Z" fill="url(#logob)"/><path d="M4 30q1 4 13 0l20-11 7 2-27 16q-3 2-6 0l-5-3q-2-1-2-4Z" fill="url(#logoc)" opacity=".7"/><path d="M23 40l20-12v6q0 2-2 3l-11 6q-2 1-4 0Z" fill="url(#logoa)"/><path d="M24 4v10l9-5z" fill="#a28aff"/>
+    </svg>`;
 const brand='<button class="brand" data-go="home">'+mark+'<span>LabReplay</span></button>';
 const screens=[
  ['home','实验总览','PanelsTopLeft','新建与继续实验'],
@@ -30,32 +40,189 @@ const projects=[
  {name:'图像分类模型训练',type:'机器学习',sym:'Network',no:'ML–031',layout:'计算实验',state:'运行中',tone:'lilac',color:'#8162cb'}
 ];
 let page='home',project=0,mode='guide',fieldsOpen=false,feedbackTimer;
-function frame(content,wide=false){
- const idx=screens.findIndex(p=>p[0]===page),work=['pro','simple','touch'].includes(page);
- const navItem=(n)=>{const [id,title,sym]=screens[n];return B((n===2?'实验工作台':title)+(n===5?'<span class="sidebadge">3</span>':n===9?'<span class="sidebadge proof">实证</span>':''),sym,'item '+((work&&n===2)||id===page?'active':''),id)};
- const side='<aside class="sidebar">'+brand+[['工作空间',0,2,5],['研究资料',10,11,12,9,6,7],['工具',8,1]].map(([name,...rows])=>'<div class="sideGroup"><div class="section-label">'+name+'</div>'+rows.map(navItem).join('')+'</div>').join('')+
- '<div class="sidebar-foot">'+B('界面导览','GalleryVerticalEnd','sideview','menu')+'<div class="profile"><span class="avatar">研</span><div class="flex1">实验回放<div class="tiny">本地演示</div></div>'+I('ChevronsUpDown',15)+'</div></div></aside>';
- const back=page==='home'?'':B('总览','ArrowLeft','mobile-home','home');
- const pager='<div class="pager">'+back+'<span class="demo"><i class="dot"></i>'+(page==='case'?'脱敏数据':optics.header())+'</span><i class="sep"></i>'+B('界面预览','PanelsLeftBottom','directory','menu')+'<div class="pageno">'+B(I('ChevronLeft',16),'','','prev','aria-label="上一屏"')+'<span>'+String(idx+1).padStart(2,'0')+' / '+screens.length+'</span>'+B(I('ChevronRight',16),'','','next','aria-label="下一屏"')+'</div></div>';
- const trail=wide?'<div class="trail flex">'+brand+'<i class="sep"></i>'+B('实验总览','ArrowLeft','','home')+'</div>':'<div class="trail flex">'+I('PanelLeft',18)+'<i class="sep"></i>我的空间'+I('ChevronRight',15)+'<b>'+(work?'实验工作台':screens[idx][1])+'</b></div>';
- $('app').className=wide?'wide':'full';
- $('app').innerHTML=(wide?'':side)+'<div class="shell"><div class="top">'+trail+pager+'</div><main class="body page-'+page+'">'+content+'</main></div>';
- if(window.labAI)$('app').querySelector('.pager .directory').insertAdjacentHTML('beforebegin',labAI.entry)
+function frame(content){
+ const active=['simple','touch'].includes(page)?'pro':page;
+ const nav=[['home','实验总览'],['pro','实验工作台'],['replay','研究回放'],['archive','科研档案']];
+ const menu=B('<span class="prism"><span></span></span>全部页面','','directory','menu','aria-haspopup="dialog"');
+ const info=page==='case'?'脱敏数据':optics.header();
+ $('app').className=['simple','touch'].includes(page)?'light-lab wide':'light-lab';
+ $('app').innerHTML=`<header class="mast"><div class="mast-brand">${brand}<span class="demo"><i class="dot"></i>${info}</span></div>
+  <nav aria-label="工作空间">${nav.map(([id,name])=>B(name,'',active===id?'active':'',id,active===id?'aria-current="page"':'')).join('')}</nav>
+  <div class="utilities">${window.labAI?labAI.entry+'<i class="divider"></i>':''}${menu}</div></header>
+  <main class="body page-${page}">${content}</main>
+  <footer class="pager">
+   ${B('全部页面','PanelsLeftBottom','directory','menu')}
+   <div class="pageno">${B(I('ChevronLeft',16),'','','prev','aria-label="上一屏"')}<span></span>${B(I('ChevronRight',16),'','','next','aria-label="下一屏"')}</div>
+  </footer>`;
+ const hero=$('optical-cover');
+ if(hero&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const lens=hero.querySelectorAll('.lens-ruling')[1];
+  hero.onpointermove=e=>{
+   if(e.pointerType==='touch')return;
+   const rect=hero.getBoundingClientRect(),offset=(e.clientX-rect.left)/rect.width-.5;
+   hero.style.setProperty('--drift',offset*17+'px');
+   lens.style.transform=`rotate(${60+offset*56}deg)`
+  };
+  hero.onpointerleave=()=>{hero.style.removeProperty('--drift');lens.style.transform='rotate(60deg)'}
+ }
 }
-function art(){
- const gr=(id,stops)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2=".8">'+stops.map((s,i)=>'<stop offset="'+i/(stops.length-1)+'" stop-color="'+s+'"/>').join('')+'</linearGradient>';
- const paths=series(49,i=>{
-   const k=i/48;
-   return '<path d="M -22 '+(188+90*k)+' C 94 '+(182-41*k)+' 127 '+(11+106*k)+' 239 '+(88+65*k)+' S 385 '+(272-230*k)+' 487 '+(113-11*k)+' S 570 '+(2+91*k)+' 711 '+(27+88*k)+'" stroke="url(#signal)" stroke-width="'+(i%6===0?1.55:.88)+'" opacity="'+(.43+Math.sin(k*3.14)*.38)+'" />';
- });
- return '<svg class="heroArt" viewBox="0 0 624 265" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true"><defs>'+
- gr('signal',['#ccece3','#40b09c','#038b81','#027da0','#7a9ad1'])+
- '<pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#69a89c" opacity=".42"/></pattern><linearGradient id="veil"><stop stop-color="#e4f5f0"/><stop offset="1" stop-color="#e4f5f0" stop-opacity="0"/></linearGradient><linearGradient id="glass" x1=".15" y1=".2" x2=".86" y2=".93"><stop stop-color="#0b9588" stop-opacity=".41"/><stop offset=".4" stop-color="#fff" stop-opacity=".07"/><stop offset=".75" stop-color="#3cc5bd" stop-opacity=".16"/><stop offset="1" stop-color="#2576ae" stop-opacity=".58"/></linearGradient></defs>'+
- '<path d="M0 0h624v265H0z" fill="url(#dots)"/><g stroke="#488e95" stroke-width=".7" opacity=".38"><path d="M205 0V265M464 0V265M0 132H640" stroke-dasharray="4 6"/><circle cx="393" cy="132" r="158"/><circle cx="393" cy="132" r="119" stroke-dasharray="1.4 4"/><path d="M92 238L627 14 M124 72L571 227"/></g>'+
- '<g transform="rotate(22 331 133)">'+series(9,i=>'<ellipse cx="'+(316+i*3.4)+'" cy="'+(132-i*1.05)+'" rx="59" ry="117" fill="'+(i===0?'url(#glass)':'none')+'" stroke="#148f93" stroke-width="'+(i===0?1.7:.8)+'" opacity="'+(i===0?.72:.37)+'"/>')+'</g>'+paths+
- '<g transform="rotate(22 331 133)"><ellipse cx="344" cy="123" rx="59" ry="117" fill="url(#glass)" stroke="#f3ffff" stroke-width="2"/><ellipse cx="337" cy="125" rx="59" ry="117" stroke="#008986" stroke-width="1" stroke-dasharray="2 3"/></g>'+
- '<g fill="#fff" stroke-width="2.7">'+[[205,71],[464,82],[278,181],[510,209],[563,41]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4.8" stroke="'+(i===2?'#faad52':i%2?'#4284b6':'#00a08c')+'"/>').join('')+'</g><path d="M0 0h216v266H0z" fill="url(#veil)"/></svg>'
+
+// 光影实验室 · 玻璃偏振片与实验标识
+function makeSky(){
+  const wave=(key,fill,path,returnPath,opacity=1)=>`<path id="${key}" d="${path}${returnPath}Z" opacity="${opacity}" fill="url(#${fill})"/><path d="${path}" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>`;
+  const ribbon = (n,f)=>series(n,j=>`<path d="${f(j/n)}" fill="none" stroke="white" opacity="${.08+.42*(1-j/n)**4}" stroke-width="1.3"/>`)
+  $("silk").innerHTML=`<defs>
+    <linearGradient id="f1" x1=".1" y1="0" x2=".7" y2=".87"><stop stop-color="#d6c3ff"/><stop offset=".22" stop-color="#c2bcff"/><stop offset=".44" stop-color="#faf9ff"/><stop offset=".74" stop-color="#d9f2ff"/><stop offset="1" stop-color="#c2deff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="f2" x1="0" y1=".2" x2=".96" y2=".49"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".44" stop-color="#fff"/><stop offset=".6" stop-color="#ceeaff"/><stop offset=".78" stop-color="#b6caff"/><stop offset=".91" stop-color="#e5ceff"/><stop offset="1" stop-color="#ffdcdc"/></linearGradient>
+    <linearGradient id="f3" x1="0" y1="0" x2=".6" y2=".43"><stop stop-color="#92e8ff"/><stop offset=".2" stop-color="#a2c9ff"/><stop offset=".35" stop-color="#e0dfff"/><stop offset=".52" stop-color="#fdf4ff"/><stop offset=".64" stop-color="#fff"/><stop offset="1" stop-color="#e0f6ff" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="f4" x1=".6" y1="0" x2=".85" y2=".47"><stop stop-color="#fff"/><stop offset=".28" stop-color="#ffdee8"/><stop offset=".57" stop-color="#c5c4ff"/><stop offset=".79" stop-color="#eef6ff"/><stop offset="1" stop-color="#fafaff" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#f7fbff" stop-opacity="0"/><stop offset="1" stop-color="#fafbff" stop-opacity=".88"/></linearGradient>
+    </defs>
+    <g class="waves">
+    ${wave("a","f1","M-24 197C259 240 491 730 961 641","L1480 970H-24",.58)}
+    ${ribbon(18,t=>`M-24 ${202+134*t}C259 ${240+230*t} 491 ${730-66*t} 961 641`)}
+    ${wave("b","f2","M189 807C1012 775 1297 179 1660 236","L1660 949H189",.67)}
+    ${ribbon(21,t=>`M489 770C1030 ${696+42*t} 1297 ${179+86*t} 1660 ${236+130*t}`)}
+    ${wave("c","f3","M-10 435C450 907 1150 327 1650 618","V947H-10",.74)}
+    ${ribbon(20,t=>`M-10 ${435+195*t}C450 ${907-200*t} 1150 ${327+104*t} 1650 618`)}
+    ${wave("d","f4","M282 934C508 707 1159 774 1644 352","L1644 962H300",.68)}
+    ${ribbon(22,t=>`M282 934C508 ${707-119*t} 1159 ${774+102*t} 1644 ${352+220*t}`)}
+    <path d="M0 437C479 931 1176 337 1650 618" fill="none" stroke="#fff9" stroke-width="8" style="filter:blur(9px)"/>
+    <path d="M282 934C508 707 1159 774 1644 352" fill="none" stroke="#fff8" stroke-width="12" style="filter:blur(12px)"/>
+    </g>
+    <rect y="529" width="1600" height="371" fill="url(#fade)"/>`
 }
+if($("silk"))makeSky();
+const palettes=[
+  ["#6852ed","#ab9aff","#edf0ff","#7754ee"],
+  ["#009baa","#66dace","#d3fcff","#349bc6"],
+  ["#e87549","#ffb383","#ffeed9","#fb7a9f"],
+  ["#497fc8","#7ccbff","#e3f4ff","#6279fb"]
+];
+let graphicId=0;
+function studioLens(angle){
+  const id="cr"+graphicId++;
+  const lens=(x,a,j)=>{
+    const k=j?"b":"a",tint=j?"#ffeafa":"#beffff";
+    return `<g transform="translate(${x} 179) skewY(-5) scale(.665 1)">
+      <circle cx="-25" r="131" fill="url(#${id}metal)" stroke="#edf7ff" stroke-width="3"/>
+      <path d="M-25-131H0V131H-25A131 131 0 0 1-25-131" fill="url(#${id}side${k})" opacity=".87"/>
+      ${series(5,i=>`<circle cx="-${i*4+3}" r="129" stroke="#f9fbff" stroke-width="1.1" fill="none" opacity=".62"/>`)}
+      <circle r="132" fill="url(#${id}glass${k})" stroke="#fff" stroke-width="2.7"/>
+      <circle r="125" fill="none" stroke="url(#${id}metal)" stroke-width="9"/>
+      <circle r="119" fill="none" stroke="#fff" opacity=".9" stroke-width="1.7"/>
+      <g class="lens-ruling" style="transform:rotate(${a}deg)">
+      ${series(96,i=>`<path transform="rotate(${i*3.75})" d="M0 -117v${i%4?4:7}" stroke="white" stroke-width="${i%4?1.1:2.1}" opacity="${i%4?.53:.98}"/>`)}
+      <circle r="107.4" stroke="#f2f4ff" fill="none" stroke-width="1.1"/>
+      ${series(39,i=>{
+        const d=(i-19)*5.4,y=Math.sqrt(105*105-d*d);
+        return `<path d="M${d} -${y}V${y}" stroke="${tint}" stroke-width="${d?.86:2.2}" opacity="${d?.44:.95}"/>`
+      })}
+      <path d="M-4 -126h8v15h-8z" fill="white"/>
+      </g>
+      <path d="M-112 42A120 120 0 0 1 93-76Q-14-77-112 42Z" fill="white" opacity=".26"/>
+      <path d="M-53 114A125 125 0 0 0 121-38Q93 71-53 114" fill="white" opacity=".49"/>
+      <ellipse rx="8" ry="22" fill="white" opacity=".85" filter="url(#${id}blur)"/>
+      <ellipse rx="4" ry="6" fill="white"/>
+    </g>`;
+  };
+  const beam=(x,w,op)=>`<g opacity="${op}"><rect x="${x}" y="129" width="${w}" height="100" fill="url(#${id}beam)"/><path d="M${x} 179h${w}" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path class="ray-pulse" d="M${x} 179h${w}" stroke="#fff" filter="url(#${id}blur)" stroke-width="17" stroke-dasharray="55 234" stroke-linecap="round"/></g>`;
+  const stops=(list)=>list.map((color,i)=>`<stop offset="${i/(list.length-1)}" stop-color="${color}"/>`).join("");
+  const edge=arr=>stops(["#fff",...arr,"#fff"]);
+  return `<svg class="lens-art" viewBox="0 0 690 360" role="img" aria-label="可转动的偏振片光路示意图">
+    <defs>
+      <linearGradient id="${id}metAl" x2=".2" y2="1">${edge(["#adc4ff","#fff9fe","#fff","#bdd9fc","#857bff","#bacdff","#fff","#aaadff"])}</linearGradient>
+      <linearGradient id="${id}metal" x1=".99" x2=".15" y2="1">${edge(["#d1fcff","#ffffff","#a2b7ff","#fff","#eaeaff","#af9bf7","#ddefff","#fff"])}</linearGradient>
+      <linearGradient id="${id}sidea" x2="0" y2="1">${edge(["#64d2ff","#9094fe","#effeff","#b8faff","#9da4ff","#7183e7","#d9e0ff","#728de5"])}</linearGradient>
+      <linearGradient id="${id}sideb" x2="0" y2="1">${edge(["#ffc3e3","#a175ff","#dcabff","#ffe6fc","#8071fa","#7264ef","#bcceff","#8580ff"])}</linearGradient>
+      <linearGradient id="${id}glassa" x1=".12" y1=".06" x2=".84" y2=".99">${stops(["#a2deff","#4cc9ff","#5987fc","#7975fb","#b8bcff","#ffddfd"])}</linearGradient>
+      <linearGradient id="${id}glassb" x1=".8" x2=".28" y2="1">${stops(["#ffe1d6","#efabeb","#bb8af9","#9260ed","#785ff7","#9ebeff","#ffe6ff"])}</linearGradient>
+      <linearGradient id="${id}beam" x2="0" y2="1"><stop stop-color="#9b88ff" stop-opacity="0"/><stop offset=".3" stop-color="#87c3ff" stop-opacity=".4"/><stop offset=".46" stop-color="#dcfcff"/><stop offset=".5" stop-color="white"/><stop offset=".59" stop-color="#93e6ff"/><stop offset=".7" stop-color="#afa5ff" stop-opacity=".45"/><stop offset="1" stop-color="#ad90ff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="${id}fan" x2="0" y2="1">${stops(["#ffb6cf","#ffc5f8","#fff","#cdb8ff","#93ecff"])}</linearGradient>
+      <radialGradient id="${id}shine"><stop stop-color="#fff"/><stop offset=".13" stop-color="#fff"/><stop offset=".77" stop-color="#e7fcff" stop-opacity=".27"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="${id}shade"><stop stop-color="#645ada" stop-opacity=".36"/><stop offset="1" stop-color="#747ddd" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${id}mask"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="${id}fade"><rect width="690" height="360" fill="url(#${id}mask)"/></mask>
+      <filter id="${id}blur" x="-100%" y="-300%" width="300%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+    <ellipse cx="266" cy="344" rx="180" ry="15" fill="url(#${id}shade)"/>
+    <ellipse cx="466" cy="322" rx="170" ry="17" fill="url(#${id}shade)"/>
+    <g transform="rotate(-10 352 179)" mask="url(#${id}fade)">
+      <path d="M40 167H496M25 190H479" stroke="white" stroke-opacity=".74" stroke-width=".8"/>
+      ${beam(-25,257,.84)}
+      ${lens(232,0,0)}
+      ${beam(232,216,1)}
+      ${lens(448,angle,1)}
+      <path d="M448 179 710 132V226Z" fill="url(#${id}fan)" opacity=".47"/>
+      ${beam(448,267,.8)}
+      <path d="M448 179 710 151M448 179 710 208" stroke="#fff" opacity=".72"/>
+      <path d="M-10 179H700" stroke="white" stroke-width="1.5"/>
+      ${[232,448].map((a,i)=>`<g class="flare" style="animation-delay:${-i*1.7}s">
+        <ellipse cx="${a}" cy="179" rx="40" ry="47" fill="url(#${id}shine)"/>
+        <path d="M${a} 147l2 29 42 3-42 3-2 30-2-30-41-3 41-3z" fill="#fff"/></g>`).join("")}
+    </g>
+    ${[[103,89,8],[555,247,9],[392,76,6],[63,266,4],[323,310,6],[546,63,5],[172,129,10]].map(([x,y,r],i)=>`<g transform="translate(${x} ${y})"><path class="flare" style="animation-delay:-${i*.42}s" fill="white" d="M0 -${r}Q0 0 ${r} 0Q0 0 0 ${r}Q0 0 -${r} 0Q0 0 0 -${r}Z"/></g>`).join("")}
+  </svg>`
+}
+function opticsArt(a){
+  const id="thumb"+graphicId++;
+  const strength=Math.cos(a*Math.PI/180)**2;
+  const plate=(x,ang)=>`<g transform="translate(${x} 154) skewY(-7) scale(.54 1)">
+      <circle cx="-10" r="122" fill="url(#${id}Edge)" stroke="#fff" stroke-width="2"/>
+      <circle r="122" fill="url(#${id}Glass)" stroke="#fff" stroke-width="4"/>
+      <circle r="112" fill="none" stroke="#b6daff" stroke-width="2"/>
+      <g transform="rotate(${ang})">${series(23,i=>{
+        const t=(i-11)*9, y=Math.sqrt(108**2-t*t);
+        return `<path d="M${t} -${y}v${2*y}" stroke="#faf9ff" opacity="${t?.46:.98}" stroke-width="${t?1.2:4}"/>`
+      })}<path d="M-6 -109L0 -119 6 -109" fill="white"/></g>
+      <path d="M-98 33A104 104 0 0 1 85-61Q-35-59-98 33" fill="white" opacity=".15"/>
+     </g>`;
+  return `<svg viewBox="0 0 670 330" preserveAspectRatio="xMidYMid slice" aria-label="${a}° 光路示意">
+    <defs>
+     <linearGradient id="${id}Wall" x2="1" y2=".8"><stop stop-color="#9692fa"/><stop offset=".55" stop-color="#b0caff"/><stop offset="1" stop-color="#ffe1f5"/></linearGradient>
+     <linearGradient id="${id}Edge" x2=".3" y2="1"><stop stop-color="#5270c5"/><stop offset=".2" stop-color="white"/><stop offset=".37" stop-color="#abbaff"/><stop offset=".72" stop-color="#4e4ebe"/><stop offset="1" stop-color="white"/></linearGradient>
+     <linearGradient id="${id}Glass" x2=".5" y2="1"><stop stop-color="#edfcff"/><stop offset=".34" stop-color="#87b6ff"/><stop offset=".78" stop-color="#6153e2"/><stop offset="1" stop-color="#bbaafd"/></linearGradient>
+     <linearGradient id="${id}Beam" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".28" stop-color="#bdffff" stop-opacity=".7"/><stop offset=".5" stop-color="white"/><stop offset=".72" stop-color="#bdffff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="670" height="330" fill="url(#${id}Wall)"/>
+    <g transform="rotate(-7 330 150)">
+    <path fill="url(#${id}Beam)" d="M-20 123H447v63H-20z"/>
+    ${plate(207,0)}${plate(452,a)}
+    <path fill="url(#${id}Beam)" opacity="${strength}" d="M452 123H700v63H452z"/>
+    <path d="M-10 154H452" stroke="white" stroke-width="3"/>
+    <circle cx="207" cy="154" r="8" fill="white"/><circle cx="452" cy="154" r="8" fill="white"/></g></svg>`;
+}
+function emblem(type){
+  const id="m"+graphicId++,colors=palettes[type];
+  const block=`<path d="M8 27Q3 22 10 18L46 3Q51 1 56 4L91 19Q98 23 92 28L56 48Q50 51 44 48Z" stroke="#ffffffeb" stroke-width="1.8"/>`;
+  let obj="";
+  if(type===0){
+    obj=`<g transform="rotate(30 50 50)">
+      <ellipse cx="49" cy="56" rx="38" ry="39" fill="url(#${id}g)" stroke="#6f64c9"/>
+      <circle cx="50" cy="49" r="39" fill="url(#${id}h)" stroke="white" stroke-width="2"/>
+      <circle cx="50" cy="49" r="32" fill="url(#${id}g)" stroke="#fff" stroke-width="1.7"/>
+      <circle cx="50" cy="49" r="27" stroke="white" stroke-dasharray="1.1 2.45" stroke-width="3.5" fill="none" opacity=".85"/>
+      <circle cx="50" cy="49" r="21" fill="#f6f4ff" stroke="#e2ecff" stroke-width="3"/>
+      <path d="M50 34L54 46 65 49 54 52 50 64 46 52 35 49 46 46Z" fill="#8271f3"/>
+      <circle cx="50" cy="18" r="5" stroke="#fff" fill="#6951f0"/>
+    </g>`
+  }else if(type===1) obj=series(3,j=>`<g transform="translate(3 ${42-18*j}) scale(.94)" fill="url(#${id}g)"><path d="M6 24v8l40 21q6 3 11 0l38-21v-9Z"/>${block}<path d="m22 23 27-12 29 12-28 15Z" fill="#dcffff" opacity=".57"/><path d="m23 25 27 14 28-14" stroke="white" fill="none"/></g>`);
+  else if(type===2)obj=`<g transform="translate(0 -3)"><path d="M8 31l42-22 42 22v46L50 97 8 77Z" fill="url(#${id}g)" stroke="#fff" stroke-width="2"/><path d="M9 31 50 54 91 31 50 8Z" stroke="white" stroke-width="2" fill="url(#${id}h)"/>
+     <path d="M50 54V96" fill="none" stroke="white" stroke-width="2"/><path d="M9 31 50 54V96L8 75Z" fill="white" opacity=".23"/>
+     <g transform="translate(19 18) scale(.62)"><path d="M8 31l42-22 42 22v46L50 97 8 77Z" stroke="#fff" stroke-width="2" fill="url(#${id}g)"/><path d="M9 31 50 54 91 31 50 8Z" stroke="white" stroke-width="2" fill="#fff9"/><path d="M50 54v43" stroke="white" stroke-width="2.5"/></g></g>`;
+  else obj=`<g transform="rotate(12 50 50)"><rect x="19" y="9" width="66" height="82" rx="13" stroke="#fff" stroke-width="2" fill="url(#${id}g)"/><path d="M33 35h38m-38 12h38m-38 12h23" stroke="white" stroke-width="5" stroke-linecap="round"/></g>`
+  return `<svg viewBox="0 0 100 100" class="emblem" aria-hidden="true"><defs>
+   <linearGradient id="${id}g" x1=".05" x2=".79" y2="1"><stop stop-color="${colors[2]}"/><stop offset=".35" stop-color="${colors[1]}"/><stop offset=".8" stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[3]}"/></linearGradient>
+   <linearGradient id="${id}h" x1=".85" y1=".85" x2=".2" y2=".1"><stop stop-color="${colors[1]}"/><stop offset=".42" stop-color="white"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient></defs>${obj}</svg>`
+}
+function folder(type){
+  return `<span class="glass-file" aria-hidden="true"><i></i><u></u><b></b><span>${I(["Sun","Boxes","LayoutGrid","NotebookText"][type],17)}</span></span>`
+}
+function palette(type){
+  const [c,l,w,t]=palettes[type];
+  return `--col:${c};--tint:${l};--wash:${w};--end:${t}`
+}
+
 function mini(n){
  const {color}=projects[n];
  const vals=[optics.mini(),[39,30,36,27,24,22],[40,44,27,32,18,25,14,19,10,13,8,9,4,8,4,4]][n];
@@ -64,14 +231,38 @@ function mini(n){
  return '<svg class="mini" viewBox="0 0 145 52" fill="none"><defs><linearGradient id="m'+n+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".24"/><stop offset="1" stop-color="'+color+'" stop-opacity=".005"/></linearGradient></defs>'+
  (n===1?series(6,i=>i>=4?'<rect x="'+(i*24+6)+'" y="5" width="14" height="42" stroke="#b9cfec" stroke-dasharray="3 3" rx="3"/>':'<rect x="'+(i*24+6)+'" y="'+(47-vals[i])+'" width="14" height="'+vals[i]+'" fill="'+color+'" opacity="'+(i>=4?.25:.9)+'" rx="3"/>'):'<path d="'+line+'V51H3Z" fill="url(#m'+n+')"/><path d="'+line+'" stroke="'+color+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>'+(n===0?points.map(([x,y],i)=>i%2?'':'<circle cx="'+x+'" cy="'+y+'" r="3" fill="white" stroke="'+color+'" stroke-width="1.8"/>').join(''):''))+'</svg>'
 }
+
+let tileView=true;
 function runCard(p,n){
- const metric=['<b>'+optics.count()+'</b><span>/ 21</span> 次读数','<b>4</b><span>/ 6</span> 个试件','<b>36</b><span>/ 50</span> 轮训练'][n];
- return '<article class="card run clickcard" data-go="p'+n+'"><div class="between"><div class="flex sub">'+square(p.sym,p.tone)+p.type+'</div>'+badge(n?p.state:optics.status(),['','warn','sky'][n])+'</div><h3>'+p.name+'</h3><div class="between"><div class="metric">'+metric+'</div>'+mini(n)+'</div><div class="runfoot between"><span class="flex">'+I(['Camera','Timer','Cpu'][n],16)+[optics.source(),'剩余 18 分 42 秒',p.layout][n]+'</span>'+link('进入工作台','p'+n)+'</div></article>'
+ const count=[optics.count(),4,36][n],total=[21,6,50][n];
+ return `<button data-go="p${n}" class="proj-card frost" style="${palette(n)}">
+  <span class="proj-emblem">${emblem(n)}</span>
+  <span class="proj-name"><small>${p.type}　·　${p.no}</small><b>${p.name}</b></span>${I('ArrowUpRight',17)}
+  <span class="proj-under"><span class="state">${n?p.state:optics.status()}</span><span>${[optics.source(),'剩余 18 分 42 秒','模型 V3'][n]}</span><strong>${count} / ${total} <span class="proj-unit">${['次读数','个试件','轮训练'][n]}</span></strong></span>
+  <span class="proj-stats">${mini(n)}<span class="mini-progress"><i style="width:${100*count/total}%"></i></span></span>
+ </button>`
 }
 function home(){
  const recent=[['Trees','城市公园鸟类观察','生态调查','长期观察','今天 09:18','',8],['FlaskConical','有机样品分离与表征','有机化学','对象追踪','昨天 17:42','warn',6],['MousePointer2','交互界面可用性测试','人机交互','行为观察','12 月 17 日','lilac',7]];
- return '<section class="hero">'+art()+'<h1>今天想做什么实验？</h1><div class="prompt"><input id="rs-home" maxlength="800" aria-label="研究需求" placeholder="描述实验目标、要记录的数据或你的操作习惯…">'+B('生成工作台','Sparkles','primary','rsHome')+'</div><div class="start flex wrap">'+B('语音描述','Mic','','voice')+'<i class="sep"></i>'+B('空白实验','SquarePlus','','builder')+'<i class="sep"></i>'+B('导入方案','FileUp','','rsImport')+'<i class="sep"></i>'+B('浏览模板','LayoutGrid','','library')+'<i class="sep"></i>'+optics.cameraButton(true)+'</div></section>'+proofBanner()+research.saved()+
- '<section class="homeSection"><div class="between titleline"><h2 class="flex">进行中的实验 <span class="num">3</span></h2>'+link('并行任务','parallel')+'</div><div class="cols3">'+projects.map(runCard).join('')+'</div></section>'+
+ const p=projects[0],count=optics.count(),pending=optics.pending(),status=optics.status();
+ const latest=optics.evidence().at(-1);
+ const progress=tasks[0].desc+(pending?' 待核对':'');
+ const toggle=(grid,label)=>B('',grid?'Grid2X2':'List','',grid?'tiles':'rows',`aria-label="${label}" title="${label}" aria-pressed="${grid===tileView}"`);
+ return `<div class="lead-row between"><h1>实验总览</h1>${B('新建实验','Plus','glass-btn','builder')}</div>
+ <section class="light-hero frost" id="optical-cover" style="${palette(0)}">
+  <div class="hero-art">${studioLens(60)}</div>
+  <div class="hero-text"><div class="hero-code"><span class="live"><s></s>${status}</span>${p.type}　/　${p.no}</div>
+   <h2>${p.name}</h2>
+   <div class="overview-meta">已记录 <b>${count}</b> / 21 次<em></em>${B((status==='已结束'?'本轮已结束':progress)+I('ChevronRight',14),'',pending?'pending-link':'','p0')}</div>
+   <div class="seg-track" style="--total:21" aria-hidden="true">${series(21,i=>`<i class="${i<count?'filled':''}" style="--i:${i}"></i>`)}</div>
+   <div class="flex hero-row">${B((['已完成','已结束'].includes(status)?'查看实验':'继续实验')+I('ArrowRight',19),'','primary','p0')}${B('研究回放','Play','glass-btn','opticalReplay')}</div>
+  </div>
+ </section>
+ <section><div class="between breakout"><h2>我的实验 <small>${projects.length}</small></h2>
+  <div class="flex">${link('并行任务','parallel')}<div class="layout-toggle">${toggle(true,'卡片视图')}${toggle(false,'列表视图')}</div></div></div>
+  <div class="project-grid ${tileView?'':'linear'}">${projects.map(runCard).join('')}</div></section>
+ <div class="home-bottom between wrap">${B('最近记录　'+latest.title+I('ChevronRight',15),'Clock','recent-link',latest.target)}${link('科研档案','archive')}</div>`+
+ '<section class="hero homeSection card pad"><h2>今天想做什么实验？</h2><div class="prompt"><input id="rs-home" maxlength="800" aria-label="研究需求" placeholder="描述实验目标、要记录的数据或你的操作习惯…">'+B('生成工作台','Sparkles','primary','rsHome')+'</div><div class="start flex wrap">'+B('语音描述','Mic','','voice')+'<i class="sep"></i>'+B('空白实验','SquarePlus','','builder')+'<i class="sep"></i>'+B('导入方案','FileUp','','rsImport')+'<i class="sep"></i>'+B('浏览模板','LayoutGrid','','library')+'<i class="sep"></i>'+optics.cameraButton(true)+'</div></section>'+proofBanner()+research.saved()+
  '<section class="homeSection"><div class="between titleline"><h2>最近实验</h2>'+link('查看档案','archive')+'</div><div class="tablebox card"><table><thead><tr><th>实验名称</th><th>研究领域</th><th>组织方式</th><th>上次打开</th><th></th></tr></thead><tbody>'+recent.map(([sym,name,subject,style,time,tone,id])=>'<tr data-go="detail'+id+'"><td><span class="flex">'+square(sym,tone,16)+name+'</span></td><td>'+subject+'</td><td><span class="tag">'+style+'</span></td><td class="muted">'+time+'</td><td class="soft">'+I('ChevronRight',16)+'</td></tr>').join('')+'</tbody></table></div></section>'
 }
 const real={"curve.csv":["point_id,run_id,sample_id,run_start_s,cycle,peak_time_s,value,unit,status,lower_bound","1,R1,S1,9100,1,,3662.4,a.u.,recorded,","2,R1,S1,9100,2,,3825.9,a.u.,recorded,","3,R1,S1,9100,3,,3880.509,a.u.,recorded,","4,R1,S1,9100,4,,3880.509,a.u.,recorded,","5,R1,S1,9100,5,,3880.509,a.u.,recorded,","6,R2,S1,9416,1,,,a.u.,saturated,5862.129","7,R2,S1,9416,2,,,a.u.,saturated,5862.129","8,R2,S1,9416,3,,,a.u.,saturated,5862.129","9,R2,S1,9416,4,,,a.u.,saturated,5862.129","10,R2,S1,9416,5,,,a.u.,saturated,5862.129","11,R3,S1,9722,1,,4392.591,a.u.,recorded,","12,R3,S1,9722,2,,3793.2,a.u.,recorded,","13,R3,S1,9722,3,,3302.7,a.u.,recorded,","14,R3,S1,9722,4,,2812.2,a.u.,recorded,","15,R3,S1,9722,5,,2452.5,a.u.,recorded,","16,R4,S1,9970,1,,1570.581,a.u.,recorded,","17,R4,S1,9970,2,,1308,a.u.,recorded,","18,R4,S1,9970,3,,1128.15,a.u.,recorded,","19,R4,S1,9970,4,,981,a.u.,recorded,","20,R4,S1,9970,5,,882.9,a.u.,recorded,"],"log_raw.md":["# 现场记录摘录","","下列时间仅指开测。各次操作时刻均未记。","","| 开测 | 段 | 操作或状态 | 观察 |","|---|---|---|---|","| +9100 s | R1 | S1，工作液没换，也没晃。 | 低电位段平，没见杂峰。 |","| +9416 s | R2 | 加溶剂 D，晃匀。 | 低电位段仍平。 |","| +9722 s | R3 | 加试液 Q，晃匀，标称 0.13 mM。 | 出现一对氧化还原峰。 |","| +9970 s | R4 | 再加等量 Q，晃匀，标称 0.26 mM。 | 这对峰更明显了。 |","","四段都用档位 G。浓度为同比例缩放后的标称值。"],"plan.md":["# 分段测量","","方案 v2.0 · 节选","","在 0 至 +1.25 V 间循环扫描，扫速 0.1 V/s。固定检测器档位和电极面积，记录各圈发光峰强。","","先查空白与阳性响应，关注峰顶有无截断。原方案未给出本次分档加样的预定剂量、时刻或数值告警线。"]};
@@ -109,7 +300,7 @@ function proofPage(){
  const s=runs[segment],no='R'+(segment+1);
  const timing=segment?'与上一段开测相隔 '+(parseInt(s.start)-parseInt(runs[segment-1].start))+' 秒。操作时刻未记，无法用开测间隔推算静置时长。':'只记录了第 1 段的开测时刻，无法推算操作到开测之间的时长。';
  const note=s.bound?'这 5 圈都标为饱和。每圈真实峰强均大于 '+s.bound+' a.u.，无法据此计算精确均值。':'本段首圈为 '+s.vals[0]+'，末圈为 '+s.vals[4]+' a.u.。段内变化 '+s.change+'，仅反映记录值的变化。';
- return '<div class="pagehead"><div><div class="eyebrow">真实案例　 /　电化学发光　 /　批次 01</div><h1>分段加样干预实验</h1><p class="muted" style="margin-top:5px">第 2 段连续五圈为空。点开原始行，核对缺失原因。</p></div><div class="tools flex">'+B('光学读数回放','Camera','white','luxHistory')+B('查看原方案','FileText','white','srcPlan')+B('返回总览','ArrowLeft','primary','home')+'</div></div><div class="casegrid"><div class="stack"><div class="card pad"><div class="between wrap"><h3>分段峰强 <span class="sub">　a.u.</span></h3><div class="flex">'+legend('逐圈实测','#058d76')+legend('饱和下限','#e58361')+'</div></div><div class="chartbox">'+realPlot()+'</div><div class="segRow">'+runs.map((r,i)=>'<button data-go="seg'+i+'" class="'+(segment===i?'on ':'')+(r.bound?'alert':'')+'"><span class="sub">R'+(i+1)+' · '+(r.bound?'峰强下限':'段内变化')+'</span><b>'+r.change+'</b></button>').join('')+'</div></div><div class="card pad"><div class="between"><h3>现场日志</h3><span class="sub">时间仅代表开测时刻</span></div>'+runs.map((r,i)=>'<button class="evrow '+(segment===i?'on':'')+'" data-go="seg'+i+'"><span class="tag">R'+(i+1)+'</span><span>'+r.act+'</span><span class="soft">'+r.obs+'</span></button>').join('')+'</div></div>'+
+ return '<div class="pagehead"><div><div class="eyebrow">真实案例　 /　电化学发光　 /　批次 01</div><h1>分段加样干预实验</h1><p class="muted" style="margin-top:5px">第 2 段连续五圈为空。点开原始行，核对缺失原因。</p></div><div class="tools flex wrap">'+B('光学读数回放','Camera','white','luxHistory')+B('查看原方案','FileText','white','srcPlan')+B('返回总览','ArrowLeft','primary','home')+'</div></div><div class="casegrid"><div class="stack"><div class="card pad"><div class="between wrap"><h3>分段峰强 <span class="sub">　a.u.</span></h3><div class="flex">'+legend('逐圈实测','#058d76')+legend('饱和下限','#e58361')+'</div></div><div class="chartbox">'+realPlot()+'</div><div class="segRow">'+runs.map((r,i)=>'<button data-go="seg'+i+'" class="'+(segment===i?'on ':'')+(r.bound?'alert':'')+'"><span class="sub">R'+(i+1)+' · '+(r.bound?'峰强下限':'段内变化')+'</span><b>'+r.change+'</b></button>').join('')+'</div></div><div class="card pad"><div class="between"><h3>现场日志</h3><span class="sub">时间仅代表开测时刻</span></div>'+runs.map((r,i)=>'<button class="evrow '+(segment===i?'on':'')+'" data-go="seg'+i+'"><span class="tag">R'+(i+1)+'</span><span>'+r.act+'</span><span class="soft">'+r.obs+'</span></button>').join('')+'</div></div>'+
  '<div class="stack"><div class="card pad"><div class="between"><h3>第 '+(segment+1)+' 段 · 证据核对</h3>'+badge(s.bound?'仅知下限':'有实测值',s.bound?'warn':'')+'</div><div style="font-size:32px;letter-spacing:-1px;margin:20px 0 9px;font-weight:660" class="'+(s.bound?'alerttext':'green')+'">'+s.change+(s.bound?'<span class="unit">a.u.</span>':'')+'</div><div class="insight '+(s.bound?'alert':'')+'">'+note+'</div><dl class="keyvalue"><dt>开测</dt><dd>'+s.start+'</dd><dt>操作</dt><dd>'+s.act+'</dd><dt>观察</dt><dd>'+s.obs+'</dd><dt>操作时刻</dt><dd>未记录</dd></dl><div class="rule"></div><h4>核对原始行</h4>'+fileRow('FileSpreadsheet','curve.csv','第 '+s.range+' 行 · 5 圈数据','srcCurve')+fileRow('NotebookText','log_raw.md','第 '+(segment+7)+' 行 · 现场记录','srcLog')+'</div><div class="source"><h4 class="flex green">'+I('Info',17)+'时间能说明什么？</h4><p style="margin-top:8px">'+timing+'</p><p class="tiny" style="margin-top:10px">项目脱敏副本 · 数值已缩放，仅供复盘。</p></div></div></div>'
 }
 function source(key){
@@ -131,7 +322,7 @@ const modes=()=>toggle([['guide','Navigation','导航'],['quiet','Hand','按需'
 const views=()=>toggle([['pro','ChartNoAxesCombined','专业'],['simple','PanelTop','简易'],['touch','Grid2X2','触屏']],page);
 function workHead(){
  const p=projects[project];
- return '<div class="workhead"><div><div class="eyebrow">'+p.no+'　 /　'+p.type+'　 /　'+p.layout+'</div><h1>'+B(p.name+I('ChevronDown',20),'','','choose')+'</h1></div>'+optics.cameraButton()+'<div class="switches">'+views()+'<i class="sep"></i>'+modes()+'</div></div>'
+ return '<div class="workhead"><div><div class="eyebrow">'+p.no+'　 /　'+p.type+'　 /　'+p.layout+'</div><h1>'+B(p.name+I('ChevronDown',20),'','','choose')+(project?'':badge(optics.status(),optics.pending()?'warn':''))+'</h1></div>'+optics.cameraButton()+'<div class="switches">'+views()+'<i class="sep"></i>'+modes()+'</div></div>'
 }
 function guide(flat=false){
  const t=tasks[project];
@@ -362,54 +553,104 @@ const research=(()=>{
 
 
  const photoOf=r=>r.photo&&(window.labDemo?r.photo==='205-lux.jpg':/^\/api\/batches\/[A-Za-z0-9_-]+\/assets\/[a-z0-9._-]+$/i.test(r.photo))?`<img src="${esc(r.photo)}" alt="记录原图">`:''
- function row(r){
-  const target=r.target&&/^luxReplay\d+$/.test(r.target)?r.target:'rsDetail'+r.id
-  return `<button class="rs-row" data-go="${esc(target)}">${photoOf(r)||square(r.kind==='异常'?'Info':'NotebookText',r.kind==='异常'?'warn':'')}
+ const recordAction=r=>/^lux(?:Replay\d+|Group[0-3])$/.test(r.target)?r.target:'rsDetail'+r.id
+ function row(r,target=recordAction(r)){
+  return `<button class="rs-row" data-go="${esc(target)}">${photoOf(r)||square(r.kind==='异常'?'Info':r.kind==='均值'?'ChartNoAxesCombined':'NotebookText',r.kind==='异常'?'warn':'')}
    <span class="flex1"><b>${esc(r.title)}</b><small>${esc(r.source)}　${esc(stamp(r.time))}</small></span>
    <span class="rs-value">${esc(r.value)}</span>${badge(esc(r.status||r.kind),r.kind==='未计入'||r.kind==='异常'?'warn':'')}${I('ChevronRight',16)}</button>`
  }
- const rowsHtml=list=>list.map(row).join('')||'<p class="sub rs-gap">这里还没有记录。</p>'
+ const rowsHtml=list=>list.map(r=>row(r)).join('')||'<p class="sub rs-gap">这里还没有记录。</p>'
  const recent=()=>`<div class="rs-recent">${board||notes().length?rowsHtml(entries().slice(0,board?4:3)):''}</div>`
  const heading=(label,actions)=>header(label,esc(title())+'　/　'+(optical()?'OP-024 · 演示批次':'浏览器本地记录'),B('切换课题','ChevronsUpDown','white','choose')+actions)
  let filter='全部',search='',position=0
+ const favorites=new Set()
+ const recordKey=r=>id()+'/'+(r.target||r.id)
+ function favorite(r,i){
+  const liked=favorites.has(recordKey(r)),label=liked?'取消收藏':'收藏本条'
+  return B('','Bookmark','star-action','rsStar'+i,`aria-label="${label}" aria-pressed="${liked}" title="${label}，刷新后清空"`)
+ }
  function filtered(){
-  return entries().filter(r=>(filter==='全部'||(filter==='关键帧'?r.photo:filter==='异常'?r.kind==='异常'||r.conflict:r.kind===filter))&&
+  const list=entries()
+  if(optical())list.push(...optics.summaries().reverse())
+  return list.filter(r=>(filter==='全部'||(filter==='已收藏'?favorites.has(recordKey(r)):filter==='关键帧'?r.photo:filter==='异常'?r.kind==='异常'||r.conflict:r.kind===filter))&&
    [r.title,r.value,r.note,r.source,r.kind,r.status,stamp(r.time)].join(' ').toLowerCase().includes(search.toLowerCase()))
  }
- function focusCard(){
-  const list=filtered()
+ function focusCard(list){
   if(!list.length)return `<section class="card pad"><h3>记录详情</h3><p class="configNote">没有匹配的记录，请切换筛选条件或返回工作台。</p>${link('进入工作台','pro')}</section>`
-  const r=list[position]||list[0]
-  return `<section class="card pad rs-focus"><div class="between titleline"><h3>${esc(r.title)}</h3>${badge((position+1)+' / '+list.length)}</div>
-   ${photoOf(r)||`<div class="quietbox"><div class="flex">${I('NotebookPen',22)}${esc(r.kind)}</div><h2>${esc(r.value)}</h2></div>`}
-   <div class="option"><span>来源</span><b>${esc(r.source)}</b></div>
-   <div class="option"><span>时间</span><b>${esc(stamp(r.time))}</b></div>
-   <div class="option"><span>状态</span><b>${esc(r.status||r.kind)}</b></div>
-   ${r.note?`<p class="configNote rs-wrap">${esc(r.note)}</p>`:''}
-   <div class="between rs-gap">${B('上一条','ChevronLeft','white','rsPrev',position?'':'disabled')}${B('下一条','ChevronRight','white','rsNext',position+1<list.length?'':'disabled')}</div>
-   ${r.target?B('查看原始记录','ArrowUpRight','link',r.target):''}</section>`
+  const r=list[position],photo=photoOf(r),hasAngle=Number.isFinite(r.angle)
+  const visual=photo?`<button class="frame-photo" aria-label="打开原始记录" data-go="${esc(recordAction(r))}">${photo}<span class="frame-zoom">${I('Maximize2')}</span></button>`:
+   hasAngle?`<div class="frame-art">${studioLens(r.angle)}<span class="frame-label">光路示意 · ${r.angle}°</span></div>`:
+   `<div class="frame-memo">${I('NotebookPen',32)}<p>${esc(r.note||r.value)}</p></div>`
+  const detail=r.reported!=null&&r.detected!=null?
+   `<div class="evidence"><div>人工读数<strong>${esc(r.reported)} <small>lx</small></strong></div><i>${r.detected===r.reported?'=':'≠'}</i>
+    <div>图像识别<strong>${esc(r.detected)} <small>lx</small></strong></div></div>`:''
+  const strip=list.map((item,i)=>{
+   const label=item.kind==='均值'?item.angle+'°':item.angle!=null?item.title.replace(' · 第 ',' / ').replace(' 次',''):item.kind
+   return B(`<span>${photoOf(item)||(Number.isFinite(item.angle)?opticsArt(item.angle):I('NotebookPen',25))}</span>${esc(label)}`,'','rs-frame','rsFocus'+i,
+    `aria-current="${position===i}" title="${esc(item.title)}"`)
+  }).reverse().join('')
+  return `<div class="rs-scene" style="${palette(board?3:project)}">
+   <section class="cinema frost">${visual}</section>
+   <section class="frost inspector">
+    <div class="between inspector-top"><span>${I(photo?'Camera':'NotebookText')}${esc(r.source)} · ${esc(r.kind)}</span>${favorite(r,position)}</div>
+    <div class="flex wrap frame-caption"><h2>${esc(r.title)}</h2>${badge(esc(r.status||r.kind),r.pending||r.kind==='异常'?'warn':'')}</div>
+    ${detail}
+    ${hasAngle?`<div class="metric-reading">${r.kind==='均值'?'本组均值':'记录结果'}<strong>${esc(r.value)}</strong></div>`:''}
+    <p class="rs-wrap">${esc(stamp(r.time))}${r.note&&hasAngle?'<br>'+esc(r.note):''}</p>
+    ${B(r.kind==='均值'?'查看本组读数':r.target?'查看原始记录':'查看记录','ArrowUpRight','primary',esc(recordAction(r)))}
+    ${r.pending?link('返回工作台核对','pro'):''}
+   </section></div>
+   <section class="film frost">
+    <div class="between wrap"><div class="flex">
+     ${B('','ChevronLeft','iconbtn','rsNext','aria-label="上一条" '+(position+1<list.length?'':'disabled'))}
+     ${optical()?B('','Play','dial-play','luxPlay','aria-label="播放全部光学记录"') : I('GalleryVerticalEnd')}
+     ${B('','ChevronRight','iconbtn','rsPrev','aria-label="下一条" '+(position?'':'disabled'))}
+     <b>${list.length-position}</b><span class="sub"> / ${list.length}</span></div>
+     ${B(filter==='已收藏'?'显示全部':'只看收藏','Bookmark','link','rsFilter'+(filter==='已收藏'?'全部':'已收藏'))}
+    </div>
+    <div class="rs-strip">${strip}</div>
+   </section>`
  }
- function listBody(){
-  const list=filtered()
-  return list.map((r,i)=>page==='replay'?`<div class="rs-event ${position===i?'rs-on':''}">${row(r).replace(/data-go="[^"]+"/,`data-go="rsFocus${i}"`)}</div>`:row(r)).join('')||'<p class="configNote">没有匹配的记录。</p>'
+ function listBody(list){
+  return list.map((r,i)=>`<div class="rs-event ${page==='replay'&&position===i?'rs-on':''}">${row(r,page==='replay'?'rsFocus'+i:recordAction(r))}${favorite(r,i)}</div>`).join('')||'<p class="configNote">没有匹配的记录。</p>'
+ }
+ function centerFrame(){
+  const strip=document.querySelector('.rs-strip'),frame=strip?.querySelector('[aria-current=true]')
+  if(frame)strip.scrollLeft+=frame.getBoundingClientRect().left-strip.getBoundingClientRect().left+(frame.offsetWidth-strip.clientWidth)/2
  }
  function refreshList(){
-  $('rs-list').innerHTML=listBody()
-  if($('rs-focus'))$('rs-focus').innerHTML=focusCard()
-  document.querySelectorAll('[data-go^="rsFilter"]').forEach(el=>el.classList.toggle('current',el.textContent===filter))
+  const list=filtered()
+  position=Math.max(0,Math.min(position,list.length-1))
+  $('rs-list').innerHTML=listBody(list)
+  if($('rs-focus')){
+   $('rs-focus').innerHTML=focusCard(list)
+   centerFrame()
+  }
+  document.querySelectorAll('.rs-filter button').forEach(el=>el.setAttribute('aria-pressed',el.textContent===filter))
+ }
+ function cabinet(){
+  return `<div class="cabinet">${projects.map((p,i)=>{
+   const n=db.notes.filter(r=>r.owner===String(i)).length+(i?0:optics.evidence().length+optics.summaries().length)
+   return B(`${folder(i)}<span><small>${p.no}</small><b>${p.name}</b><small>${n} 条档案</small></span>${I('ChevronRight',16)}`,'','file-project','rsOpen'+i,
+    `aria-pressed="${id()===String(i)}" style="${palette(i)}"`)
+  }).join('')}</div>`
  }
  function browser(){
-  const replay=page==='replay'
-  const tabs=optical()?['全部','读数','关键帧','异常','备注','未计入']:['全部','记录','备注','异常']
-  return heading(replay?'研究回放':'科研档案',B('分析报告','FileText','ghost','analysis')+B('进入工作台','PanelsTopLeft','primary','pro'))+
-   `<div class="twocol"><section class="card pad"><div class="between wrap"><h3 class="flex">${I(replay?'GalleryVerticalEnd':'NotebookText',20)}${replay?'事件时间线':'记录与资料'}</h3>
-    ${optical()?B('播放光学记录','GalleryVerticalEnd','link','luxPlay'):link('补充备注','rsNote')}</div>
-    <div class="chooseBar rs-filter">${tabs.map(k=>B(k,'',filter===k?'current':'','rsFilter'+k)).join('')}</div>
-    <input class="rs-input" id="rs-search" type="search" placeholder="搜索内容、来源、时间或读数" aria-label="搜索记录" value="${esc(search)}">
-    <div id="rs-list">${listBody()}</div>
-    ${optical()?`<p class="sub rs-gap">前四组仅保存了均值，单次记录从 60° 开始。${link('查看各组均值','luxHistory')}</p>`:''}
-    </section>${replay?`<div id="rs-focus">${focusCard()}</div>`:`<div class="stack"><section class="card pad"><h3>关联资料</h3>${fileRow('FileText','研究分析报告','基于当前数据生成','analysis')}${fileRow('GalleryVerticalEnd','过程回放',entries().length+' 条可回看记录','replay')}${optical()?fileRow('ListChecks','光学复核单','确认记录、分歧与照片编号','luxSheet'):''}</section>
-    <section class="card pad"><div class="between"><h3>我的工作台</h3>${link('新建','voice')}</div>${db.boards.map(b=>fileRow('NotebookText',esc(b.name),esc(b.fields.join(' · ')),'rsOpen'+b.id)).join('')||'<p class="sub rs-gap">新建的工作台将保存在这里。</p>'}</section></div>`}</div>`
+  const replay=page==='replay',list=filtered()
+  const tabs=optical()?['全部','读数','均值','关键帧','异常','备注','未计入','已收藏']:['全部','记录','备注','异常','已收藏']
+  const searchBox=`<input class="rs-input" id="rs-search" type="search" placeholder="搜索内容、来源、时间或读数" aria-label="搜索记录" value="${esc(search)}">`
+  return heading(replay?'研究回放':'科研档案',B('分析报告','FileText','ghost','analysis')+B('进入工作台','PanelsTopLeft','white','pro'))+
+   (replay?`<div id="rs-focus">${focusCard(list)}</div>`:cabinet())+
+   `<section class="card pad rs-records"><div class="between wrap">
+     <h3 class="flex">${I(replay?'GalleryVerticalEnd':'NotebookText',20)}${replay?'事件时间线':'记录与资料'}</h3>
+     ${searchBox}${optical()?B('播放光学记录','Play','link','luxPlay'):link('补充备注','rsNote')}
+    </div>
+    <div class="rs-filter">${tabs.map(k=>B(k,'','','rsFilter'+k,`aria-pressed="${filter===k}"`)).join('')}</div>
+    <div id="rs-list">${listBody(list)}</div>
+    <div class="sub rs-gap between wrap">${optical()?`<span>前四组仅保存了均值，单次记录从 60° 开始。${link('查看各组均值','luxHistory')}</span>`:''}
+     <span>收藏仅在本次浏览中保留，刷新后清空。</span></div>
+   </section>`+(replay?'':`<div class="twocol rs-links"><section class="card pad"><h3>关联资料</h3>${fileRow('FileText','研究分析报告','基于当前数据生成','analysis')}${fileRow('GalleryVerticalEnd','过程回放',(entries().length+(optical()?optics.summaries().length:0))+' 条可回看记录','replay')}${optical()?fileRow('ListChecks','光学复核单','确认记录、分歧与照片编号','luxSheet'):''}</section>
+    <section class="card pad"><div class="between"><h3>我的工作台</h3>${link('新建','voice')}</div>${db.boards.map(b=>fileRow('NotebookText',esc(b.name),esc(b.fields.join(' · ')),'rsOpen'+b.id)).join('')||'<p class="sub rs-gap">新建的工作台将保存在这里。</p>'}</section></div>`)
  }
  function stats(){
   const list=entries(), marks=list.filter(r=>r.kind==='异常').length
@@ -729,11 +970,19 @@ const research=(()=>{
    return
   }
   if(k==='rsExport')return exportText()
+  if(k.startsWith('rsStar')){
+   const r=filtered()[Number(k.slice(6))]
+   if(!r)return
+   const key=recordKey(r)
+   if(favorites.has(key))favorites.delete(key)
+   else favorites.add(key)
+   return refreshList()
+  }
   if(k.startsWith('rsFilter')){filter=k.slice(8);position=0;return refreshList()}
   if(k.startsWith('rsFocus')||k==='rsPrev'||k==='rsNext'){
    position=k==='rsPrev'?position-1:k==='rsNext'?position+1:Number(k.slice(7))
    refreshList()
-   if(window.innerWidth<850)$('rs-focus').scrollIntoView({block:'start'})
+   if($('rs-focus').getBoundingClientRect().top < -100)$('rs-focus').scrollIntoView({block:'start'})
    return
   }
   if(k==='rsTimer')return timer()
@@ -787,6 +1036,7 @@ const research=(()=>{
   return view
  }
  function mounted(){
+  if(page==='replay')centerFrame()
   drawTimer()
   drawWatch()
   if(!['pro','simple','touch'].includes(page)){
@@ -821,8 +1071,9 @@ function render(){
  if(!work[page])html=content[page]()
  else if(research.local())html=research.desk()
  else html=workHead()+(project?optics.monitor():'')+work[page]()+ (project?research.assistant():'')
- frame(html,['touch','simple'].includes(page))
+ frame(html)
  research.mounted()
+ if(page==='pro')optics.bindDial()
  document.title='LabReplay · '+screens.find(x=>x[0]===page)[1];
  const num=$('app').querySelector('.pageno span');num.innerText=String(order.indexOf(screens.findIndex(s=>s[0]===page))+1).padStart(2,'0')+' / '+screens.length
 }
@@ -833,8 +1084,15 @@ function route(p){
  if(p.startsWith('lux'))return optics.route(p);
  if(p==='rsDesign')p='builder';
  else if(p.startsWith('rs')||['builder','voice','voiceCheck','voiceApply','choose'].includes(p))return research.action(p);
+ if(p==='tiles'||p==='rows'){
+  tileView=p==='tiles';
+  document.querySelector('.project-grid').classList.toggle('linear',!tileView);
+  document.querySelectorAll('.layout-toggle button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===p));
+  return
+ }
+ if(p==='opticalReplay'){research.select('0');p='replay'}
  if(p==='close')return $('menu').close();
- if(p==='menu')return dialog('界面预览','<div class="navPages">'+order.map((ix,i)=>{
+ if(p==='menu')return dialog('全部页面','<div class="navPages">'+order.map((ix,i)=>{
  const [id,name,icon,caption]=screens[ix];return B('<span class="flex">'+I(icon,22)+String(i+1).padStart(2,'0')+'</span><b>'+name+'</b><span class="sub">'+caption+'</span>','',page===id?'selected':'',id)
  }).join('')+'</div><p class="muted">左右方向键翻页。光学实验使用独立演示批次，' + (window.labDemo?'本标签页独立保存记录。':'点击松果拍照才会采集。') + '电化学案例使用脱敏材料，其余为界面示例。</p>',800);
  if(p.startsWith('src'))return source(p);
@@ -1849,6 +2107,10 @@ window.addEventListener('resize',resize)
  document.addEventListener('error',e=>{
    const pic=e.target
    if(!(pic instanceof HTMLImageElement)||![park,img].includes(pic.getAttribute('src')))return
+   if(pic.closest('.lux-example')){
+    pic.outerHTML=opticsArt(60)
+    return
+   }
    const bird=pic.getAttribute('src')===park
    const fallback=document.createElement('div')
    fallback.className='photoFallback'
