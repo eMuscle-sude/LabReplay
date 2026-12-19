@@ -145,7 +145,13 @@ def build_rule_only_report(store, batch_id, analysis_run_id):
             refs.append("EVID:event:"+e["confirmation_event_id"])
         if e["photo_attachment"]:
             refs.append("EVID:photo:"+e["photo_attachment"]["sha256"][:12])
-        findings.append(dict(claim=e["event_id"]+" 现场记录已确认", citations=refs,confidence_note=""))
+        claim = e["event_id"]+" 现场记录已确认"
+        if e["kind"] == "evidence" and e["photo_attachment"] and e["source"] in ("pineacam","pineacam_sample"):
+            origin = "测试卡（松果识别）" if e["source"] == "pineacam_sample" else "松果实拍"
+            gear = e["params"].get("detector_gear")
+            claim = " · ".join(filter(None, (e["event_id"], origin, e["run_id"], e["sample_id"],
+                                              f"本条确认档位 {gear}" if gear else "仅留原图，档位未确认")))
+        findings.append(dict(claim=claim, citations=refs,confidence_note=""))
     if not findings and data["evidence_index"]:
         findings.append(dict(claim="时序判定 "+data["order_status"] if "order_status" in data else "已有原始材料",
                              citations=list(data["evidence_index"]),confidence_note=""))

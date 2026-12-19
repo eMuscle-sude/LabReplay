@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; form-action 'none'">
+<title>实验回放 · LabReplay 交互样板</title>
+<style>/* STYLE */</style>
+</head>
+<body data-view="pro" data-mode="guide">
+<header>
+  <div class="shell top">
+    <div class="brand">
+      <span class="brand-icon" data-icon="brand"></span>
+      实验回放 <small>交互样板</small>
+    </div>
+    <nav id="views" aria-label="界面">
+      <button data-view="pro" data-icon="chart">专业</button>
+      <button data-view="simple" data-icon="note">简易</button>
+      <button data-view="touch" data-icon="grid">触屏</button>
+    </nav>
+    <nav id="modes" aria-label="助手工作模式">
+      <button data-mode="guide" data-icon="route">导航模式</button>
+      <button data-mode="quiet" data-icon="hand">按需模式</button>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <div class="context row">
+    <div>
+      <div class="eyebrow" id="batchLabel"></div>
+      <h1><label id="batchPicker"><span id="batchName"></span><span data-icon="down"></span>
+        <select id="batch" aria-label="切换演示批次"></select>
+      </label></h1>
+    </div>
+    <div class="tools">
+      <button class="outline" id="timerBtn" data-icon="timer">计时器</button>
+      <button class="outline" id="planBtn" data-icon="plan">方案与流程</button>
+      <button class="primary" id="settingsBtn" data-icon="settings">自定义面板</button>
+    </div>
+  </div>
+
+  <div class="desk">
+    <section id="review" class="card">
+      <div class="row">
+        <h2>发光峰强 <small>单位 a.u.</small></h2>
+        <span class="meta" id="gear"></span>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="plot-box">
+        <div id="plot"></div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <div id="segments" role="group" aria-label="选择测量段"></div>
+      <div id="focus"></div>
+    </section>
+    <div id="work">
+      <section id="guide" aria-label="流程导航">
+        <svg class="terrain" viewBox="0 0 300 200" fill="none" aria-hidden="true">
+          <g id="contours"></g>
+          <path d="M66 212C76 150 206 215 202 149S90 96 163 65Q190 54 236 65" stroke="#bcf4dd" stroke-width="2.5" stroke-dasharray="5 6"/>
+          <circle cx="198" cy="162" r="6" fill="#fff" stroke="#70dab6" stroke-width="3"/>
+          <path d="M236 66s-15-17-15-26a15 15 0 1 1 30 0c0 9-15 26-15 26Z" fill="#c8fae5"/>
+          <circle cx="236" cy="40" r="6" fill="#167664"/>
+        </svg>
+        <div class="guide-main">
+          <div class="step-label"><span data-icon="route">流程导航</span><span id="counter"></span></div>
+          <h2 id="stepTitle"></h2>
+          <div id="progress" aria-hidden="true"></div>
+        </div>
+        <div class="tools">
+          <button id="back">上一步</button>
+          <button id="forward"></button>
+        </div>
+      </section>
+      <section id="quiet" class="card row">
+        <span class="symbol" data-icon="hand"></span>
+        <div><h2>按需记录</h2><p>仅在你操作时响应，流程进度已保留。</p></div>
+      </section>
+      <section id="entry" class="card">
+        <div class="row">
+          <h2>现场记录</h2>
+          <button class="link" data-icon="ask" id="askBtn">问记录</button>
+        </div>
+        <div id="composer"></div>
+        <button class="link" id="summaryBtn" data-icon="chart">查看测量结果</button>
+      </section>
+      <div id="tiles"></div>
+      <section class="card" id="recent">
+        <div class="row">
+          <h2>最近记录</h2>
+          <button class="link" id="historyBtn">查看全部 ›</button>
+        </div>
+        <div id="recentList"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="shell row">
+  <span>脱敏演示数据 · 浓度已缩放，仅供回放</span>
+  <span id="storageInfo">试填内容仅保存在本机浏览器</span>
+</footer>
+
+<dialog id="evidence" aria-label="原始证据"></dialog>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div class="modal-head">
+    <h2 id="panelTitle"></h2>
+    <button class="icon-btn" id="closePanel" data-icon="close" aria-label="关闭"></button>
+  </div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="batches"><!-- DATA --></script>
+<script>/* CHART */</script>
+<script>/* APP */</script>
+</body>
+</html>

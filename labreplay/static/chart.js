@@ -80,7 +80,7 @@ function friendlyRef(ref) {
   if (body.startsWith("log:")) return "日志 " + fmtLines(body.slice(4)) + " ↗";
   if (body.startsWith("plan:")) return "方案 " + fmtLines(body.slice(5)) + " ↗";
   if (body.startsWith("event:")) return "现场记录 " + body.slice(6) + " ↗";
-  if (body.startsWith("photo:")) return "松果实拍原图 ↗";
+  if (body.startsWith("photo:")) return "查看原图 ↗";
   return body + " ↗";
 }
 

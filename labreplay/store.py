@@ -223,7 +223,8 @@ class WorkspaceStore:
             ocr = dict(ocr_candidates or {})
             ocr.update(ocr.pop("params", {}))
             conflicts = []
-            if photo_attachment and photo_attachment.get("ocr_text"):
+            illuminance = params.get("quantity") == "illuminance"
+            if photo_attachment and photo_attachment.get("ocr_text") and not illuminance:
                 from .verifier import LocalPineaVerifier
                 extracted = LocalPineaVerifier().verify(photo_attachment["ocr_text"], params)
                 conflicts.extend(conflicts_for(extracted["candidates"],ocr,"ocr"))
@@ -234,12 +235,18 @@ class WorkspaceStore:
             conflicts += conflicts_for(context, params, "draft")
             conflicts += conflicts_for(context | params, ocr, "ocr")
             photo = self._photo(batch_id, photo_attachment) if photo_attachment else None
-            status = "pending_confirmation" if kind == "intent" or conflicts else "confirmed"
+            # A label alone cannot establish the actual setting, even when it matches the batch.
+            review_photo = kind == "evidence" and photo and source in ("pineacam", "pineacam_sample")
+            status = "pending_confirmation" if kind == "intent" or conflicts or review_photo else "confirmed"
             event = AuditEvent(f'EV{len(state["audit"])+1:03}', kind, status,
                                datetime.now(timezone.utc).isoformat(), text, at, run_id or params.get("run_id"),
                                sample_id or params.get("sample_id"), source, params, photo, ocr,
                                conflicts, supersedes).to_dict()
-            if status == "pending_confirmation":
+            if review_photo and illuminance:
+                event["clarifying_question"] = "请对照原图，核对照度读数和单位 lx。"
+            elif review_photo:
+                event["clarifying_question"] = "请对照原图，确认这条档位记录。" if not conflicts else "档位或标签与记录不符，请核对原图。"
+            elif status == "pending_confirmation":
                 fields = "、".join(dict.fromkeys(c["field"] for c in conflicts))
                 event["clarifying_question"] = f"请核对 {fields}，实际以哪项为准？" if fields else "操作已执行还是仅作计划？"
             if photo:

@@ -12,8 +12,11 @@ __pycache__/
 *.pfx
 *.log
 *.jpg
+!/labreplay/fixtures/205-lux.jpg
 *.jpeg
 *.png
+!/labreplay/static/sample-meter.png
+!/labreplay/static/sample-bird.png
 .pineacam-mcp/
 .codex/
 .DS_Store

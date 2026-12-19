@@ -45,6 +45,9 @@ function switchTab(name) {
   document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
   document.querySelectorAll(".tab-pane").forEach(p => { p.hidden = p.id !== "pane-" + name; });
   document.querySelectorAll(".stage-dock button").forEach(b => b.classList.toggle("active", b.dataset.step === name));
+  document.body.classList.toggle("capturing", name === "capture");
+  document.querySelector(".panel-body").scrollTop = 0;
+  if (name !== "capture") showTarget(false);
   if (name === "compare") compare();
 }
 
@@ -78,9 +81,11 @@ function choose(id) {
   token = null;
   selectedIdx = 0;
   $("batch").value = id;
+  $("cameraNote").textContent = cameraHint;
+  showTarget(false);
   $("entry").reset();
   $("quickEntry").reset();
-  history.replaceState(null, "", "#batch=" + id);
+  history.replaceState(null, "", "#batch=" + id + (activeTab === "capture" ? "&tab=capture" : ""));
   return refresh();
 }
 $("batch").onchange = () => choose($("batch").value);
@@ -96,8 +101,9 @@ async function refresh() {
 }
 
 async function refreshBatch(gen) {
-  const list = (await api("/api/batches")).batches;
+  const {batches: list, pineacam} = await api("/api/batches");
   if (gen !== generation) return;
+  $("camera").hidden = !pineacam || !list.length;
 
   const ids = list.map(b => b.batch_id);
   const changed = JSON.stringify(list) !== JSON.stringify(batches);
@@ -140,6 +146,7 @@ async function refreshBatch(gen) {
 
   const wasSynced = !!token;
   state = data.state;
+  if (pineacam) $("agentSyncNote").textContent = "松果 CAM · 本机采集与核对";
   analysis = data.latest_analysis;
   report = data.latest_report;
 
@@ -152,7 +159,7 @@ async function refreshBatch(gen) {
   $("pendingDot").hidden = !pCount;
   $("tabPending").textContent = String(pCount);
   $("tabPending").hidden = !pCount;
-  $("captureBadgeText").textContent = pCount ? "有分歧待核对" : "核对队列";
+  $("captureBadgeText").textContent = pCount ? "待核对" : pineacam ? "松果拍照" : "核对队列";
   $("exportBtn").disabled = !Object.keys(analysis.evidence_index || {}).length;
 
   renderReview();
@@ -243,6 +250,9 @@ function renderChartAndStrip() {
   const segs = analysis.segments || [];
   if (selectedIdx >= segs.length) selectedIdx = 0;
 
+  const seg = segs[selectedIdx];
+  $("cameraContext").textContent = [seg?.run_id, seg?.sample_id,
+    state.detector_gear === "unknown" ? "档位未设" : "批次档位 " + state.detector_gear].filter(Boolean).join(" · ");
   chart($("plot"), analysis, (s, p, ref) => {
     selectedIdx = segs.indexOf(s);
     renderChartAndStrip();
@@ -318,6 +328,9 @@ function renderFocusDetail(s, p) {
   if (bounds.length) box.append(el("div", bounds.join("；") + "。", "boundary-note"));
 
   const refs = [...(s.curve_refs || []), ...(s.log_refs || [])];
+  for (const e of s.events || []) {
+    if (e.photo_attachment) refs.push("EVID:photo:" + e.photo_attachment.sha256.slice(0, 12));
+  }
   if (refs.length) {
     const row = el("div", null, "chip-row");
     for (const r of refs) row.append(chip(r, openRef));
@@ -398,7 +411,8 @@ function renderReview() {
   for (const e of state.confirmed_events) {
     const row = el("div", null, "list-row");
     const main = el("div", null, "list-main");
-    main.append(el("div", "现场补记 · " + (e.at || "时刻未记"), "list-title"), el("div", e.raw_text, "list-desc"));
+    const summary = [e.run_id, e.raw_text, e.params.detector_gear && "记录档位 " + e.params.detector_gear].filter(Boolean).join(" · ");
+    main.append(el("div", "现场补记 · " + (e.at || "时刻未记"), "list-title"), el("div", summary, "list-desc"));
     const btn = button(e.photo_attachment ? "看松果图 ›" : "查审计 ›",
       () => openRef(e.photo_attachment ? "EVID:photo:" + e.photo_attachment.sha256.slice(0, 12) : "EVID:event:" + e.event_id),
       "row-pill ok");
@@ -472,25 +486,25 @@ function renderAgentFeed() {
   feed.replaceChildren();
   const rows = [];
   if (state.pending_events.length) {
-    const p = state.pending_events[0];
-    rows.push({ role: "拦截提醒", warn: true, text: p.clarifying_question || p.raw_text, action: () => switchTab("capture"), label: "去核对 ›" });
+    const p = state.pending_events.at(-1);
+    rows.push({ role: p.conflicts.length ? "拦截提醒" : "待确认", warn: true, text: p.clarifying_question || p.raw_text, action: () => switchTab("capture"), label: "去核对 ›" });
   }
   const latestConfirmed = state.confirmed_events.at(-1);
   if (latestConfirmed) {
     rows.push({
-      role: latestConfirmed.photo_attachment ? "松果已证" : "最新记录",
+      role: latestConfirmed.photo_attachment ? "照片已确认" : "最新记录",
       warn: false,
       text: latestConfirmed.raw_text,
       action: () => openRef(latestConfirmed.photo_attachment ? "EVID:photo:" + latestConfirmed.photo_attachment.sha256.slice(0, 12) : "EVID:event:" + latestConfirmed.event_id),
       label: "查原件 ›"
     });
-  } else {
+  } else if (!state.pending_events.length) {
     rows.push({
       role: "助手就绪",
       warn: false,
-      text: "在左侧 AStudio 说一句或拍一张松果标签卡，本工作台将在 1.5 秒内自动同步呈现。",
+      text: $("camera").hidden ? "可在 AStudio 记事，或在工作台补充记录。" : "选中测量段后，打开核对页拍摄标签。",
       action: () => switchTab("capture"),
-      label: "模拟演练 ›"
+      label: "去核对 ›"
     });
   }
   for (const r of rows) {
@@ -500,6 +514,117 @@ function renderAgentFeed() {
   }
 }
 
+function showTarget(on) {
+  $("targetCard").hidden = !on;
+  document.querySelector(".plot-stage").hidden = on;
+  $("showCard").textContent = on ? "收起测试卡" : "显示测试卡";
+}
+$("showCard").onclick = () => showTarget($("targetCard").hidden);
+$("hideCard").onclick = () => showTarget(false);
+for (const b of document.querySelectorAll("[data-gear]")) {
+  b.onclick = () => {
+    $("targetText").textContent = "档位 " + b.dataset.gear;
+    for (const option of b.parentNode.children) option.setAttribute("aria-pressed", String(option === b));
+  };
+}
+
+const cameraHint = $("cameraNote").textContent;
+$("takePhoto").onclick = async () => {
+  const shutter = $("takePhoto");
+  if (!analysis || state.batch_id !== current || shutter.disabled || $("camera").hidden) return;
+  const batch = current;
+  const seg = analysis.segments[selectedIdx];
+  const note = $("cameraNote");
+  shutter.disabled = true;
+  shutter.setAttribute("aria-busy", "true");
+  $("shutterText").textContent = "正在拍照并识别…";
+  note.textContent = "请保持卡片稳定，等待松果返回原图";
+  try {
+    const event = await api(apiPath() + "/pineacam", { run_id: seg?.run_id, sample_id: seg?.sample_id });
+    if (batch !== current) return notice("照片已存入 " + friendlyBatchName(batch));
+    note.textContent = cameraHint;
+    showTarget(false);
+    await refresh();
+    notice(event.raw_text + " · 已保存，请核对");
+  } catch (err) {
+    if (batch === current) note.textContent = err.message || "连接中断，请核对本批记录";
+  } finally {
+    shutter.disabled = false;
+    shutter.removeAttribute("aria-busy");
+    $("shutterText").textContent = "松果拍照留证";
+  }
+};
+
+function photoReview(e) {
+  const photo = e.photo_attachment;
+  const gear = e.ocr_candidates.detector_gear;
+  const expected = state.detector_gear === "unknown" ? null : state.detector_gear;
+  const other = e.conflicts.find(c => c.field !== "detector_gear");
+  const different = gear && expected && gear !== expected;
+  const title = other ? "标签与当前批次或测量段不符" : !gear ? "请人工核对原图" :
+    !expected ? "请核对卡面档位" : different ? "检测档位不一致" : "检测档位一致";
+  const box = el("article", null, "photo-review");
+  const head = el("div", null, "cam-line");
+  head.append(el("strong", title), el("span", "待确认", "pill " + (different || !gear || other ? "soft-amber" : "soft-emerald")));
+  const origin = e.source === "pineacam_sample" ? "测试卡 · 板端识别" : "松果实拍";
+  const context = [origin, e.run_id, e.sample_id, e.event_id].filter(Boolean).join(" · ");
+  const row = el("div", null, "photo-result");
+  const thumb = button("", () => openRef("EVID:photo:" + photo.sha256.slice(0, 12)), "photo-thumb");
+  const img = el("img");
+  img.src = assetUrl(photo);
+  img.alt = "放大查看原图和识别框";
+  thumb.append(img, el("span", "查看原图 ↗"));
+  const readout = el("div");
+  readout.append(el("span", photo.ocr_text ? "原图文字" : "识别状态", "muted-small"), el("div", photo.ocr_text || e.raw_text, "photo-text"));
+  row.append(thumb, readout);
+  box.append(head, el("div", context, "muted-small"), row);
+
+  const actions = el("div", null, "cam-line");
+  const decide = async (decision, value) => {
+    box.inert = true;
+    try {
+      await api(apiPath() + "/events/" + e.event_id + "/confirm", {
+        decision, resolved_params: value ? {detector_gear: value} : undefined
+      });
+      await refresh();
+      notice(decision === "confirm" ? "已加入复盘，可从对应记录查看原图" : "已取消，保留审计记录");
+    } finally {
+      box.inert = false;
+    }
+  };
+  const cancel = button("取消这条", () => decide("reject"), "text-btn");
+  actions.append(cancel);
+  if (other) {
+    box.append(el("div", "请核对标签。此图无法归入当前记录。", "boundary-note"));
+  } else {
+    let chosen = different ? null : gear;
+    const confirm = button(gear ? "确认并加入复盘" : "仅保存原图", () => decide("confirm", chosen), "btn-primary");
+    if (different) {
+      confirm.disabled = true;
+      const options = el("div", null, "conflict-diff gear-pair");
+      for (const [label, value] of [["批次记录", expected], ["松果识别", gear]]) {
+        const pick = button("", () => {
+          chosen = value;
+          for (const option of options.children) option.setAttribute("aria-pressed", String(option === pick));
+          confirm.disabled = false;
+          confirm.textContent = "确认 " + value + " 档并加入复盘";
+        }, "gear-option");
+        pick.setAttribute("aria-pressed", "false");
+        pick.append(el("span", label), el("b", value));
+        options.append(pick);
+      }
+      box.append(options, el("div", "选择本条记录的档位。批次原档位保持不变。", "muted-small"));
+    } else if (gear) {
+      box.append(el("div", "识别档位 · " + gear, "section-mini-head"));
+    } else {
+      box.append(el("div", "未能核实档位，保存原图不会补填参数。", "boundary-note"));
+    }
+    actions.append(confirm);
+  }
+  box.append(actions);
+  return box;
+}
+
 function renderCapture() {
   const queue = $("queue");
   const audit = $("audit");
@@ -507,10 +632,14 @@ function renderCapture() {
   audit.replaceChildren();
 
   if (!state.pending_events.length) {
-    queue.append(el("div", "当前没有待核对分歧。在 AStudio 语音记事或调用松果拍证后，冲突项会自动弹在此处。", "empty-box"));
+    queue.append(el("div", "当前没有待核对的记录。", "empty-box"));
   }
 
-  for (const e of state.pending_events) {
+  for (const e of state.pending_events.slice().reverse()) {
+    if (e.kind === "evidence" && e.photo_attachment && ["pineacam","pineacam_sample"].includes(e.source)) {
+      queue.append(photoReview(e));
+      continue;
+    }
     const card = el("div", null, "conflict-card");
     const head = el("div", null, "conflict-head");
     head.append(el("strong", e.conflicts.length ? "检测到现场分歧 · 暂未入账" : "意向草稿 · 待确认"), el("span", e.event_id, "pill soft-amber"));
@@ -590,7 +719,10 @@ function renderCapture() {
     const [stLabel, stCls] = statusMap[e.status] || [e.status, ""];
     const row = el("div", null, "list-row");
     const main = el("div", null, "list-main");
-    main.append(el("div", `${e.event_id} · ${e.raw_text}`, "list-title"), el("div", (e.at || "发生时刻未记") + (e.supersedes ? " · 更正 " + e.supersedes : ""), "list-desc"));
+    const detail = [e.run_id, e.sample_id, e.params.detector_gear && "档位 " + e.params.detector_gear,
+      e.at || "发生时刻未记", e.supersedes && "更正 " + e.supersedes].filter(Boolean).join(" · ");
+    main.append(el("div", `${e.event_id} · ${e.raw_text}`, "list-title"), el("div", detail, "list-desc"));
+    if (e.photo_attachment) main.append(chip("EVID:photo:" + e.photo_attachment.sha256.slice(0, 12), openRef));
     if (e.confirmation_event_id) main.append(chip("EVID:event:" + e.confirmation_event_id, openRef));
     row.append(main, button(stLabel + " ›", () => openRef("EVID:event:" + e.event_id), "row-pill " + stCls));
     audit.append(row);
@@ -795,7 +927,7 @@ $("importBtn").onclick = async () => {
   notice(res.warnings?.length ? res.warnings.join(" / ") : "已导入并完成首轮核算");
 };
 
-switchTab("review");
+switchTab(new URLSearchParams(location.hash.slice(1)).get("tab") === "capture" ? "capture" : "review");
 switchSub("timeline");
 poll();
 setInterval(poll, 1500);

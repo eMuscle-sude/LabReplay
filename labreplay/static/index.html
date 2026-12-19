@@ -65,6 +65,17 @@
       </div>
 
       <!-- 主曲线舞台 -->
+      <div id="targetCard" hidden>
+        <div class="target-top">
+          <span>松果测试卡</span>
+          <button type="button" class="mini-btn" id="hideCard">返回曲线</button>
+        </div>
+        <strong id="targetText">档位 H</strong>
+        <div class="target-choices">
+          <button type="button" class="pill-btn" data-gear="G" aria-pressed="false">G 档</button>
+          <button type="button" class="pill-btn" data-gear="H" aria-pressed="true">H 档</button>
+        </div>
+      </div>
       <div class="plot-stage">
         <div id="plot" class="plot-host"></div>
         <div id="tooltip" class="chart-tooltip" hidden></div>
@@ -171,6 +182,17 @@
           <h2 class="panel-title">松果拍证与冲突核对</h2>
           <button type="button" class="text-btn" id="blankBtn">＋ 空白探索批</button>
         </div>
+        <section class="cam-controls" id="camera" hidden>
+          <div class="cam-line">
+            <span id="cameraContext"></span>
+            <button type="button" class="text-btn" id="showCard">显示测试卡</button>
+          </div>
+          <button type="button" id="takePhoto" class="btn-primary full">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span id="shutterText">松果拍照留证</span>
+          </button>
+          <div id="cameraNote" role="status">按一次拍一张 · 板端识字 · 原图保存在本机</div>
+        </section>
         <div id="queue"></div>
         <details class="advanced-fold">
           <summary>手动录入 / 模拟口述与卡面冲突</summary>

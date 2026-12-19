@@ -30,6 +30,10 @@ def main():
     web = commands.add_parser("serve")
     web.add_argument("--host",default="127.0.0.1")
     web.add_argument("--port",type=int,default=8765)
+    camera = web.add_mutually_exclusive_group()
+    camera.add_argument("--pineacam",action="store_true",help="启用本机松果单次拍照与同图识别")
+    camera.add_argument("--pineacam-wifi",metavar="IP",help="从松果局域网 RTSP 预览并抓拍，无需 SSH 登录")
+    web.add_argument("--overview",action="store_true",help="打开新版实验总览，使用独立的光学演示批次")
     analyze = commands.add_parser("analyze")
     analyze.add_argument("batch_id")
     analyze.add_argument("--export",action="store_true")
@@ -40,7 +44,10 @@ def main():
     if args.cmd=="demo-init":
         demo_init(store,args.source_dir,args.force)
     elif args.cmd=="serve":
-        with create_server(store,args.host,args.port) as server:
+        if args.pineacam_wifi and not args.overview:
+            parser.error("--pineacam-wifi 只适用于 --overview")
+        with create_server(store,args.host,args.port,pineacam=args.pineacam,overview=args.overview,
+                           wifi=args.pineacam_wifi) as server:
             print(f"LabReplay · http://{args.host}:{server.server_port}/",flush=True)
             try:
                 server.serve_forever()

@@ -1,0 +1,100 @@
+#app .ai-entry{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;padding:8px 11px;border-radius:10px;background:#edf8f5;color:#046956;font-size:14px;font-weight:600}
+#app .ai-entry:hover{background:var(--mint)}
+#ai-panel{width:min(650px,94vw);max-width:100vw;max-height:94dvh;border:none;border-radius:20px;padding:0;color:var(--ink);background:white;box-shadow:0 24px 90px #082d3345;overscroll-behavior:contain}
+#ai-panel::backdrop{background:#102f3366;backdrop-filter:blur(5px)}
+.ai-head,.ai-source,.ai-tabs,.ai-footer,.ai-presets,.ai-sample,.ai-recorder{display:flex;align-items:center;gap:10px}
+.ai-head{justify-content:space-between;padding:20px 26px 0}
+.ai-head h2{font-size:23px;letter-spacing:-.4px}
+.ai-head button{width:34px;height:34px;color:var(--text);font-size:25px;line-height:1}
+.ai-head button:hover{background:var(--bg)}
+.ai-body{padding:0 28px 24px;font-size:14px}
+.ai-sub,.ai-hint,.ai-sample p,.ai-recorder span{color:#587077;font-size:13px;overflow-wrap:anywhere}
+.ai-sub{margin:3px 0 20px}
+.ai-tabs{border-bottom:1px solid var(--line);gap:20px}
+.ai-tabs button{padding:10px 4px 13px;font-size:16px;font-weight:600;border-radius:0;color:var(--text);border-bottom:3px solid transparent;margin-bottom:-1px}
+.ai-tabs button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.ai-tabs small{font-weight:500;font-size:12px;padding:2px 7px;background:var(--bg);color:#55696f;border-radius:7px}
+.ai-tabs small[data-tone=ready]{color:var(--deep);background:var(--mint)}
+.ai-tabs small[data-tone=pending]{color:#935012;background:#fff3db}
+.ai-presets{gap:6px;flex-wrap:wrap;margin-top:18px}
+.ai-presets span{color:#5b7276;font-size:13px;margin-right:6px}
+.ai-presets button{border:1px solid var(--line);font-size:13px;font-weight:500;padding:6px 11px;border-radius:8px}
+.ai-presets button:hover{border-color:#75c4ae}
+.ai-presets button[aria-pressed=true]{border-color:#75c4ae;color:var(--green);background:#f0fbf7}
+.ai-guide{font-size:13px;color:#4b666b;margin:14px 0 0}
+.ai-guide a{float:right;color:var(--green);text-decoration:none;font-weight:600;margin-left:8px}
+.ai-guide a:hover{text-decoration:underline}
+.ai-guide small{display:block;font:12px/1.6 Consolas,monospace;margin-top:4px;color:#627579;overflow-wrap:anywhere}
+#ai-panel label{display:block;margin-top:15px;font-size:14px;font-weight:600}
+#ai-panel label small{margin-left:3px;color:#63797c;font-size:13px;font-weight:400}
+#ai-panel :is(input,textarea){display:block;width:100%;background:#fff;font:400 15px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;border:1px solid #cddcdd;border-radius:10px;padding:10px 12px;margin-top:6px;color:var(--ink);min-height:44px;resize:vertical}
+#ai-panel :is(input,textarea):focus{outline:3px solid #c9f6e9;border-color:var(--green)}
+#ai-panel :is(input,textarea)::placeholder{color:#75898d}
+.ai-hint{margin-top:7px}
+.ai-sample{margin-top:17px;padding:14px;border-radius:13px;background:#f0f7f6;gap:14px}
+.ai-sample strong{font-weight:600;display:block;margin-bottom:3px}
+.ai-display,.ai-wave{flex:none;display:flex;align-items:center;justify-content:center;width:92px;height:51px;border-radius:8px;color:#b5ffdc;background:#143e3d}
+.ai-display{gap:5px;font:600 23px/1 Consolas,monospace;letter-spacing:.6px}
+.ai-display small{font:500 10px "Segoe UI",sans-serif;margin-top:8px}
+.ai-wave{gap:1px}
+.ai-wave i{width:2px;background:currentColor;border-radius:4px}
+.ai-result{overflow-wrap:anywhere;white-space:pre-line;max-height:210px;overflow-y:auto;font-size:14px;margin-top:14px;color:var(--text)}
+.ai-result:empty{display:none}
+.ai-result[data-tone=ok]{color:#016554}
+.ai-result[data-tone=warn]{color:#9a490d}
+.ai-footer{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;flex-wrap:wrap}
+.ai-footer>span{flex:1}
+#ai-panel :is(.ai-test,.ai-secondary,.ai-primary){border:1px solid #c7dbd7;padding:10px 15px;font-weight:600;background:#fff;color:var(--deep)}
+#ai-panel .ai-test{margin-left:auto}
+#ai-panel :is(.ai-test,.ai-secondary):hover{background:#ecfaf6;border-color:var(--green)}
+#ai-panel .ai-primary{background:var(--green);border-color:var(--green);color:white}
+#ai-panel .ai-primary:hover{background:var(--deep)}
+#ai-panel .ai-test[disabled] .i{animation:ai-busy 1s linear infinite}
+@keyframes ai-busy{to{transform:rotate(360deg)}}
+.ai-clear,.ai-link{min-height:38px;font-size:14px;color:var(--green)}
+.ai-clear{color:#916259}
+.ai-source{justify-content:space-between;margin-top:12px}
+.ai-source strong{overflow-wrap:anywhere}
+.ai-picture{display:block;width:100%;max-height:38dvh;object-fit:contain;background:var(--bg);border-radius:12px;margin-top:14px}
+.ai-recorder{margin-bottom:14px}
+.ai-use .ai-result{padding:16px;background:#f0f7f6;border-radius:12px;font-size:15px}
+@media(min-width:701px) and (max-height:790px){
+ .ai-head{padding-top:12px}
+ .ai-body{padding-bottom:14px}
+ .ai-sub{margin-bottom:8px}
+ #ai-panel label,.ai-sample,.ai-presets,.ai-result{margin-top:10px}
+ .ai-footer{margin-top:12px;padding-top:12px}
+ .ai-sample{padding-block:10px}
+}
+@media(max-width:700px){
+ #app .pager{gap:6px}
+ #app .ai-entry{font-size:13px;padding:7px;gap:3px}
+ #app .pager .directory .i{display:none}
+ #ai-panel{max-height:96dvh}
+ .ai-head{padding:14px 16px 0}
+ .ai-head h2{font-size:21px}
+ .ai-body{padding:0 16px 16px}
+ .ai-tabs{gap:6px;justify-content:space-around}
+ .ai-tabs button{font-size:14px;gap:4px;padding:8px 2px;flex-direction:column;flex:1}
+ .ai-presets span,.ai-tabs button .i{display:none}
+ .ai-presets button{padding:6px 7px}
+ .ai-sample{gap:10px;flex-wrap:wrap;padding:12px}
+ .ai-sample>div:nth-child(2){flex:1;min-width:140px}
+ .ai-sample p{font-size:12px}
+ .ai-display,.ai-wave{width:86px}
+ #ai-panel .ai-test{width:100%;padding:8px}
+ .ai-footer{gap:7px;margin-top:16px;padding-top:14px}
+ #ai-panel .ai-footer button{font-size:13px;gap:4px;padding:9px}
+ #ai-panel .ai-footer .ai-clear{padding-left:0}
+ #ai-panel .ai-footer button .i{display:none}
+}
+@media(max-width:460px){
+ .ai-sub{margin-bottom:10px}
+ .ai-presets{margin-top:11px;gap:4px}
+ .ai-presets button{font-size:12px;padding:6px 5px}
+ .ai-guide{margin-top:10px}
+ #ai-panel label,.ai-result,.ai-sample{margin-top:10px}
+ #ai-panel :is(input,textarea){padding:8px 10px;margin-top:4px;min-height:40px}
+ .ai-footer{margin-top:10px;padding-top:10px}
+ #app .pager:has(.ai-entry) .demo,#app .pager:has(.ai-entry) .sep{display:none}
+}
